@@ -28,14 +28,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .sync{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.76rem;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:#f1b75e;flex:0 0 auto}.dot.ok{background:#7ee0b1}
 .controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #ffffff20;border-radius:16px;background:#111722}
-.controls p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.4;max-width:36rem}
+.controls p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.4;max-width:36rem}.torch-status{width:100%;font-size:.72rem;color:var(--muted);min-height:1em}
 footer{font-size:.72rem;color:#7f8999;line-height:1.5}
 .overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.96);backdrop-filter:blur(12px)}
 .overlay[hidden]{display:none}
 .card{width:min(100%,1000px);padding:clamp(28px,7vw,76px) 24px;border:1px solid rgba(246,198,107,.6);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(246,198,107,.22),transparent 58%),#101722;text-align:center}
 .card .stamp{color:var(--gold);font-weight:900;letter-spacing:.15em;font-size:clamp(1.1rem,3vw,2rem);margin:0 0 18px;font-variant-numeric:tabular-nums}
 .card h2{font-size:clamp(3rem,10vw,9rem);line-height:.88;letter-spacing:-.07em;margin:0 0 20px}
-.card p{font-size:clamp(1rem,2vw,1.4rem);color:#d1d7e1;margin:0 0 26px;line-height:1.5}
+.card p{font-size:clamp(1rem,2vw,1.4rem);color:#d1d7e1;margin:0 0 26px;line-height:1.5}.card .torch-warning{font-size:.8rem;color:#e7c979;margin:0 0 16px;line-height:1.4}
 @media(orientation:landscape) and (max-height:580px){
  body{padding:8px}main{height:calc(100svh - 16px);min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
  .sub,footer{display:none}h1{font-size:clamp(1rem,3vw,1.8rem);margin:3px 0}
@@ -43,9 +43,9 @@ footer{font-size:.72rem;color:#7f8999;line-height:1.5}
  .label{font-size:.62rem;margin-bottom:7px}.digits{font-size:clamp(4.5rem,17vw,10rem)}
  .digits.final{font-size:clamp(9rem,36vh,18rem)}.digits.zero{font-size:clamp(3.5rem,14vh,7rem)}
  .status{font-size:.75rem;margin-top:7px}.sync{font-size:.64rem;margin-top:5px}
- .controls{padding:6px;gap:7px}.controls p{display:none}button{min-height:32px;padding:6px 10px;font-size:.72rem}
+ .controls{padding:6px;gap:7px}.controls p{display:none}.torch-status{font-size:.62rem}button{min-height:32px;padding:6px 10px;font-size:.72rem}
  .card{padding:22px 16px}.card h2{font-size:clamp(3rem,11vh,6rem);margin-bottom:10px}
- .card .stamp{font-size:1rem;margin-bottom:10px}.card p{font-size:.85rem;margin-bottom:12px}
+ .card .stamp{font-size:1rem;margin-bottom:10px}.card p{font-size:.85rem;margin-bottom:12px}.card .torch-warning{font-size:.65rem;margin:0 0 8px}
 }
 @media(orientation:portrait) and (max-width:900px){
  html,body{width:100%;height:100%;min-height:0;overflow:hidden}
@@ -77,13 +77,15 @@ footer{font-size:.72rem;color:#7f8999;line-height:1.5}
 <div class="sync"><span class="dot" id="dot"></span><span id="syncText">Checking accurate time</span></div>
 </section>
 <section class="controls">
-<p id="notificationHelp">Keep this page open for the midnight pop-up. Allow notifications on this device for an additional browser alert.</p>
+<p id="notificationHelp">Optional: enable your phone flashlight before midnight. At 00:00:00 it will blink until you stop the countdown. This requires camera permission and a browser that supports torch control.</p>
+<button id="torchEnable" type="button">Enable phone flashlight</button>
 <button id="notify" type="button">Enable notification</button>
+<div id="torchStatus" class="torch-status" aria-live="polite">Flashlight is off.</div>
 </section>
 <footer>Target: 1 January 2027 · 00:00:00 · Africa/Lagos (UTC+01:00). The countdown continues while this page is open. The celebration video on the main display is not streamed to phones.</footer>
 </main>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="happyTitle">
-<section class="card"><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>The New Year has arrived! Before you leave, create a personal FMIM greeting flyer with your name and photo to share with family and friends.</p><button id="close" type="button">Stop countdown & create my FMIM flyer</button></section>
+<section class="card"><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>The New Year has arrived! Before you leave, create a personal FMIM greeting flyer with your name and photo to share with family and friends.</p><p class="torch-warning">Flashlight mode is optional. Avoid using it if flashing lights may affect you. Tap below to stop the countdown and the flashlight.</p><button id="close" type="button">Stop countdown & create my FMIM flyer</button></section>
 </div>
 <script>
 (()=>{
@@ -92,6 +94,7 @@ const API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/newyear-clock';
 const API_KEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
 const $=id=>document.getElementById(id);
 let offset=0,target=Date.parse('2027-01-01T00:00:00+01:00'),serverOk=false,syncing=false,systemAlerted=false,overlayShown=false;
+let torchTrack=null,torchStream=null,torchArmed=false,torchOn=false,torchTimer=null,torchBusy=false;
 const pad=n=>String(n).padStart(2,'0');
 const fmt=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(ms));
 function notificationState(){
@@ -102,12 +105,68 @@ else if(Notification.permission==='denied'){b.disabled=true;b.textContent='Notif
 else{b.disabled=false;b.textContent='Enable notification'}
 }
 $('notify').addEventListener('click',async()=>{try{if('Notification'in window)await Notification.requestPermission()}catch(_){}notificationState()});
+function setTorchStatus(message){$('torchStatus').textContent=message}
+function stopTorch(message='Flashlight stopped.'){
+  if(torchTimer!==null){clearTimeout(torchTimer);torchTimer=null}
+  torchArmed=false;torchOn=false;
+  if(torchTrack&&torchTrack.readyState==='live'){
+    try{torchTrack.applyConstraints({advanced:[{torch:false}]})}catch(_){}
+  }
+  if(torchStream){torchStream.getTracks().forEach(track=>track.stop());torchStream=null}
+  torchTrack=null;
+  $('torchEnable').disabled=false;
+  $('torchEnable').textContent='Enable phone flashlight';
+  if(message)setTorchStatus(message);
+}
+async function enableTorch(){
+  const button=$('torchEnable');
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    setTorchStatus('Flashlight control requires a secure HTTPS page and a supported browser.');
+    return;
+  }
+  button.disabled=true;button.textContent='Requesting camera permission…';
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
+    const track=stream.getVideoTracks()[0];
+    const capabilities=track&&track.getCapabilities?track.getCapabilities():null;
+    if(!track||!capabilities||!capabilities.torch){
+      stream.getTracks().forEach(t=>t.stop());
+      button.disabled=false;button.textContent='Flashlight not supported';
+      setTorchStatus('This phone/browser does not expose torch control. You can still follow the countdown.');
+      return;
+    }
+    torchStream=stream;torchTrack=track;
+    await torchTrack.applyConstraints({advanced:[{torch:false}]});
+    torchArmed=true;button.disabled=true;button.textContent='Flashlight ready';
+    setTorchStatus('Flashlight ready. It will blink at midnight until you stop the countdown.');
+  }catch(error){
+    button.disabled=false;button.textContent='Enable phone flashlight';
+    const denied=error&&['NotAllowedError','PermissionDeniedError','SecurityError'].includes(error.name);
+    setTorchStatus(denied?'Camera permission was not granted. Allow camera access to enable the flashlight.':'Could not access the phone flashlight. This device/browser may not support it.');
+  }
+}
+$('torchEnable').addEventListener('click',enableTorch);
+async function flashStep(){
+  if(!torchArmed||!torchTrack||torchTrack.readyState!=='live')return stopTorch('Flashlight connection ended. The countdown is still running.');
+  if(torchBusy)return;
+  torchBusy=true;torchOn=!torchOn;
+  try{
+    await torchTrack.applyConstraints({advanced:[{torch:torchOn}]});
+    setTorchStatus(torchOn?'Flashlight blinking · tap Stop countdown to turn it off.':'Flashlight ready · blinking at midnight.');
+  }catch(_){torchBusy=false;stopTorch('The browser stopped controlling this flashlight. You can use your phone’s quick settings instead.');return}
+  torchBusy=false;torchTimer=setTimeout(flashStep,700);
+}
+function startTorch(){
+  if(!torchArmed||!torchTrack||torchTimer!==null)return;
+  setTorchStatus('Happy New Year! Flashlight blinking.');
+  flashStep();
+}
 $('landscape').addEventListener('click',async()=>{
 try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(_){}
 try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}
 $('landscape').textContent='Landscape layout ready';
 });
-$('close').addEventListener('click',()=>{window.location.href='./greeting.html'});
+$('close').addEventListener('click',()=>{stopTorch('Flashlight stopped. Opening your personal FMIM greeting…');window.location.href='./greeting.html'});
 function notifyAtMidnight(){
 if(systemAlerted)return;systemAlerted=true;
 if(window.isSecureContext&&'Notification'in window&&Notification.permission==='granted'){
@@ -139,6 +198,7 @@ $('status').textContent='Get ready to welcome the New Year!';
 $('label').textContent='MIDNIGHT';$('digits').className='digits zero';$('digits').textContent='00:00:00';
 $('status').textContent='Welcome to 2027.';
 notifyAtMidnight();
+startTorch();
 }else{
 $('label').textContent='A NEW YEAR HAS BEGUN';$('digits').className='digits';$('digits').textContent='HAPPY NEW YEAR!';
 $('status').textContent='Wishing you a joyful and blessed 2027.';
@@ -149,6 +209,7 @@ if(!overlayShown){overlayShown=true;$('overlay').hidden=false}
 notificationState();sync();setInterval(sync,10000);setInterval(render,80);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){sync();render()}});
 window.addEventListener('focus',()=>{sync();render()});
+window.addEventListener('pagehide',()=>{if(torchTimer!==null)clearTimeout(torchTimer);if(torchTrack){try{torchTrack.applyConstraints({advanced:[{torch:false}]})}catch(_){}}if(torchStream)torchStream.getTracks().forEach(t=>t.stop())});
 })();
 </script>
 </body>
