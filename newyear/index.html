@@ -668,7 +668,8 @@ function syncOrientationGate(){
   $('portraitGate').hidden=!portraitQuery.matches;
 }
 function setImmersiveMode(enabled){
-  immersiveMode=!!enabled;
+  // Never fake a landscape canvas while the device is physically portrait.
+  immersiveMode=!!enabled&&!portraitQuery.matches;
   document.body.classList.toggle('immersive-mode',immersiveMode);
   $('landscape').textContent=immersiveMode?'Full-screen active':'Enter full-screen landscape';
 }
@@ -688,6 +689,7 @@ async function enterImmersiveLandscape(){
   try{
     if(screen.orientation&&typeof screen.orientation.lock==='function')await screen.orientation.lock('landscape');
   }catch(_){}
+  syncOrientationGate();
   setImmersiveMode(true);
   buttons.forEach(b=>{b.disabled=false;b.textContent='Enter full-screen landscape'});
   syncOrientationGate();
@@ -696,8 +698,14 @@ $('landscape').addEventListener('click',enterImmersiveLandscape);
 $('rotateNow').addEventListener('click',enterImmersiveLandscape);
 $('headerBrand').addEventListener('click',()=>{if(immersiveMode)exitImmersiveLandscape()});
 $('headerBrand').addEventListener('keydown',event=>{if(immersiveMode&&(event.key==='Enter'||event.key===' ')){event.preventDefault();exitImmersiveLandscape()}});
-if(portraitQuery.addEventListener)portraitQuery.addEventListener('change',syncOrientationGate);
-else portraitQuery.addListener(syncOrientationGate);
+if(portraitQuery.addEventListener)portraitQuery.addEventListener('change',()=>{
+  syncOrientationGate();
+  if(portraitQuery.matches)setImmersiveMode(false);
+});
+else portraitQuery.addListener(()=>{
+  syncOrientationGate();
+  if(portraitQuery.matches)setImmersiveMode(false);
+});
 window.addEventListener('orientationchange',syncOrientationGate);
 document.addEventListener('fullscreenchange',()=>{
   if(document.fullscreenElement)setImmersiveMode(true);
