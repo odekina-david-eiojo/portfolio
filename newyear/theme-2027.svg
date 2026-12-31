@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">FMIM 2027 All-Round Possibilities</title>
+<desc id="desc">Family Missions International Ministries official 2027 theme, All-Round Possibilities, Luke 1:37.</desc>
+<defs>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf0"/><stop offset=".48" stop-color="#fff3c8"/><stop offset="1" stop-color="#ffedb1"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#263ff1"/><stop offset=".48" stop-color="#061caa"/><stop offset="1" stop-color="#020b65"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff6a6"/><stop offset=".26" stop-color="#ffd629"/><stop offset=".62" stop-color="#ffb900"/><stop offset="1" stop-color="#d77b00"/></linearGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff5757"/><stop offset=".2" stop-color="#f90018"/><stop offset=".72" stop-color="#d90013"/><stop offset="1" stop-color="#83000c"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  <filter id="textShadow" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="folds" width="320" height="900" patternUnits="userSpaceOnUse"><path d="M0 0 Q110 240 35 470 T0 900" fill="none" stroke="#d5b85a" stroke-opacity=".09" stroke-width="22"/><path d="M210 0 Q125 260 285 515 T230 900" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="28"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#paper)"/>
+<rect width="1600" height="900" fill="url(#folds)"/>
+<ellipse cx="800" cy="0" rx="900" ry="320" fill="url(#light)"/>
+<ellipse cx="800" cy="900" rx="850" ry="220" fill="#e3bb42" opacity=".12" filter="url(#soft)"/>
+<g filter="url(#shadow)">
+  <image x="48" y="18" width="160" height="178" xlink:href="./fmim-logo.webp" preserveAspectRatio="xMidYMid meet"/>
+  <path d="M245 24 V190" stroke="#08144c" stroke-width="8"/>
+</g>
+<text x="930" y="93" text-anchor="middle" fill="#08144c" font-family="Arial Black,Impact,sans-serif" font-size="59" font-weight="1000" letter-spacing="1.2">FAMILY MISSIONS INTERNATIONAL MINISTRIES</text>
+<g filter="url(#textShadow)">
+  <text x="800" y="225" text-anchor="middle" fill="url(#blue)" stroke="#edb928" stroke-width="13" paint-order="stroke fill" font-family="Arial Black,Impact,sans-serif" font-size="145" font-weight="1000" letter-spacing="8">2027</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="445" y="240" width="710" height="112" rx="56" fill="url(#gold)" stroke="#b66b00" stroke-width="7"/>
+  <rect x="458" y="250" width="684" height="88" rx="44" fill="none" stroke="#fff7be" stroke-width="4"/>
+  <text x="800" y="321" text-anchor="middle" fill="#07146c" font-family="Arial Black,Impact,sans-serif" font-size="77" font-style="italic" font-weight="1000" letter-spacing="1">ALL-ROUND</text>
+</g>
+<g filter="url(#shadow)">
+  <text x="800" y="565" text-anchor="middle" textLength="1500" lengthAdjust="spacingAndGlyphs" fill="url(#red)" stroke="#7b2600" stroke-width="34" paint-order="stroke fill" font-family="Arial Black,Impact,sans-serif" font-size="240" font-weight="1000" letter-spacing="-4">POSSIBILITIES</text>
+  <text x="800" y="558" text-anchor="middle" textLength="1490" lengthAdjust="spacingAndGlyphs" fill="url(#red)" stroke="#fff5d6" stroke-width="13" paint-order="stroke fill" font-family="Arial Black,Impact,sans-serif" font-size="240" font-weight="1000" letter-spacing="-4">POSSIBILITIES</text>
+  <text x="800" y="558" text-anchor="middle" textLength="1480" lengthAdjust="spacingAndGlyphs" fill="url(#red)" stroke="#e9a600" stroke-width="5" paint-order="stroke fill" font-family="Arial Black,Impact,sans-serif" font-size="240" font-weight="1000" letter-spacing="-4">POSSIBILITIES</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="610" y="596" width="380" height="78" rx="39" fill="url(#blue)" stroke="#e9ad20" stroke-width="7"/>
+  <rect x="620" y="605" width="360" height="60" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>
+  <text x="800" y="652" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="48" font-weight="900">Luke 1:37</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="76" y="704" width="1448" height="93" rx="46" fill="url(#blue)" stroke="#eab32a" stroke-width="8"/>
+  <rect x="89" y="714" width="1422" height="72" rx="36" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3"/>
+  <text x="800" y="768" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="800" textLength="1360" lengthAdjust="spacingAndGlyphs">11, Agho Street off Jemila Road Ikpobahill Benin City.</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="275" y="808" width="1050" height="74" rx="37" fill="url(#gold)" stroke="#c17a00" stroke-width="6"/>
+  <text x="800" y="858" text-anchor="middle" fill="#07134c" font-family="Arial Black,Arial,sans-serif" font-size="40" font-weight="1000" textLength="990" lengthAdjust="spacingAndGlyphs">FOR PRAYER AND COUNSELLING: 09115473661</text>
+</g>
+</svg>
