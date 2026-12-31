@@ -1,11 +1,12 @@
 "use strict";
-const CACHE_NAME = "fmim-newyear-shell-v2";
+const CACHE_NAME = "fmim-newyear-shell-v3";
 const SHELL = [
   "./",
   "./index.html",
   "./greeting.html",
   "./manifest.webmanifest",
-  "./fmim-logo.webp"
+  "./fmim-logo.webp",
+  "./theme-2027.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(
