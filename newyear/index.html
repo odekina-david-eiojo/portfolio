@@ -311,13 +311,103 @@ footer{color:#7F8999;font-size:.72rem;line-height:1.5}
   .dot.ok,.digits.tick,.animate-final-ten,.card,.theme-panel{animation:none!important;transition:none!important}
 }
 </style>
+
+<style id="fmim-immersive-countdown">
+html,body{background:#0B0D11}
+#digits{font-size:clamp(6rem,20vw,22rem);letter-spacing:-.055em}
+#digits.final{font-size:min(48vh,44vw,42rem);line-height:.82}
+#digits.zero{font-family:"JetBrains Mono",monospace;font-size:clamp(5rem,21vw,22rem)}
+#headerBrand{cursor:pointer}
+#headerBrand:focus-visible{outline:2px solid #E5C158;outline-offset:5px;border-radius:8px}
+.footer-details{display:block}
+.credits{font-weight:300;letter-spacing:.06em}
+body.immersive-mode{display:block;padding:0;overflow:hidden;background:#080A0F}
+body.immersive-mode main{
+  display:block;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  min-height:0;max-width:none;margin:0;padding:0;gap:0;text-align:center;
+}
+body.immersive-mode header{
+  position:fixed;top:clamp(12px,2.2vh,26px);right:clamp(14px,2.6vw,34px);
+  z-index:1300;display:flex;align-items:center;justify-content:flex-end;
+  width:auto;max-width:min(58vw,540px);gap:0;text-align:left;
+}
+body.immersive-mode .header-brand{display:flex;align-items:center;gap:clamp(8px,1vw,14px);margin:0}
+body.immersive-mode .church-logo{
+  width:clamp(42px,4.2vw,68px);height:clamp(42px,4.2vw,68px);
+  border-radius:50%;padding:2px;background:#fff;flex:0 0 auto;
+  border:1px solid rgba(229,193,88,.72);box-shadow:0 0 22px rgba(229,193,88,.15);
+}
+body.immersive-mode .header-brand-copy{display:block}
+body.immersive-mode .church-name{
+  color:#F4F5F7;font-size:clamp(.62rem,1.15vw,.95rem);font-weight:700;
+  letter-spacing:.065em;line-height:1.18;max-width:min(35vw,390px);
+}
+body.immersive-mode .header-credits,
+body.immersive-mode .kicker,
+body.immersive-mode h1,
+body.immersive-mode .sub,
+body.immersive-mode header>button{display:none!important}
+body.immersive-mode #stagePanel{
+  position:fixed;inset:0;z-index:1;width:100vw;height:100vh;height:100dvh;
+  min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse at 50% 48%,rgba(229,193,88,.11),rgba(11,13,17,.35) 48%,#07090E 100%);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+body.immersive-mode #stagePanel:before{background:radial-gradient(circle at 50% 50%,rgba(229,193,88,.06),transparent 52%)}
+body.immersive-mode #label,
+body.immersive-mode .status,
+body.immersive-mode .sync{display:none!important}
+body.immersive-mode #digits{
+  width:100%;max-width:100%;padding:0 2vw;margin:0;text-align:center;
+  font-family:"Outfit",sans-serif;font-size:clamp(7rem,21vw,25rem);
+  font-weight:750;letter-spacing:-.065em;line-height:.86;
+  font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;
+  color:#F5F6F7;text-shadow:0 6px 38px #000,0 0 48px rgba(229,193,88,.07);
+}
+body.immersive-mode #digits.final{
+  font-size:min(58vh,47vw,46rem);font-weight:800;line-height:.8;
+  color:#F5D376;letter-spacing:-.085em;
+  text-shadow:0 0 32px rgba(245,211,118,.38),0 8px 48px rgba(0,0,0,.9);
+}
+body.immersive-mode #digits.zero{
+  font-family:"JetBrains Mono",monospace;font-size:clamp(5rem,20vw,24rem);
+  color:#F5D376;letter-spacing:-.07em;
+}
+body.immersive-mode .controls{display:none!important}
+body.immersive-mode footer{
+  display:block!important;position:fixed;left:clamp(14px,2vw,28px);
+  bottom:clamp(10px,1.8vh,20px);z-index:1300;margin:0;padding:0;
+  width:auto;max-width:55vw;text-align:left;background:transparent;
+  color:rgba(244,245,247,.28);font-family:"Outfit",sans-serif;
+  font-size:clamp(.58rem,.85vw,.76rem);font-weight:300;letter-spacing:.04em;
+}
+body.immersive-mode .footer-details{display:none!important}
+body.immersive-mode .credits{
+  margin:0;color:rgba(244,245,247,.34);font-size:inherit;
+  font-family:"Outfit",sans-serif;font-weight:300;letter-spacing:.055em;
+  text-transform:none;
+}
+body.immersive-mode #overlay,
+body.immersive-mode #themeOverlay{z-index:1100}
+@media(orientation:landscape) and (max-height:560px){
+ body.immersive-mode .church-logo{width:38px;height:38px}
+ body.immersive-mode .church-name{font-size:clamp(.52rem,1vw,.7rem)}
+ body.immersive-mode #digits{font-size:clamp(5rem,20vw,16rem)}
+ body.immersive-mode #digits.final{font-size:min(57vh,44vw,20rem)}
+ body.immersive-mode #digits.zero{font-size:clamp(4rem,18vw,15rem)}
+ body.immersive-mode footer{font-size:.56rem;bottom:6px;left:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.immersive-mode #digits.tick{animation:none!important}
+}
+</style>
 </head>
 <body>
 <main>
 <header>
 <div class="header-brand">
 <img class="church-logo" src="./fmim-logo.webp" alt="Family Missions International Ministries logo">
-<div><div class="church-name">Family Missions International Ministries</div><div class="header-credits">Courtesy: FMIM Media</div><div class="kicker">Nigeria · West Africa Time</div><h1>New Year Countdown 2027</h1><p class="sub">A shared countdown for everyone, wherever you're watching from.</p></div>
+<div id="headerBrand" class="header-brand-copy" role="button" tabindex="0" aria-label="Tap to exit full-screen mode"><div class="church-name">Family Missions International Ministries</div><div class="header-credits">Courtesy: FMIM Media</div><div class="kicker">Nigeria · West Africa Time</div><h1>New Year Countdown 2027</h1><p class="sub">A shared countdown for everyone, wherever you're watching from.</p></div>
 </div>
 <button id="landscape" type="button">Enter full-screen landscape</button>
 </header>
@@ -328,12 +418,12 @@ footer{color:#7F8999;font-size:.72rem;line-height:1.5}
 <div class="sync"><span class="dot" id="dot"></span><span id="syncText">Checking accurate time</span></div>
 </section>
 <section class="controls">
-<p id="notificationHelp">Optional: enable the phone flashlight before midnight. At 00:00:00 it will blink until you stop the countdown. Camera permission is used only to control the LED; no video is recorded or uploaded.</p>
+<p id="notificationHelp">Enable the midnight alert before leaving this page. Your phone can receive a push notification even after you close the app. Flashlight mode is optional.</p>
+<button id="notify" type="button">Enable midnight alert</button>
 <button id="torchEnable" type="button">Enable phone flashlight</button>
-<button id="notify" type="button">Enable notification</button>
 <div id="torchStatus" class="torch-status" aria-live="polite">Flashlight is off.</div>
 </section>
-<footer>Target: 1 January 2027 · 00:00:00 · Africa/Lagos (UTC+01:00). The countdown continues while this page is open. The celebration video on the main display is not streamed to phones.<div class="credits">Courtesy: FMIM Media</div></footer>
+<footer><span class="footer-details">Target: 1 January 2027 · 00:00:00 · Africa/Lagos (UTC+01:00). Keep the countdown open for the live experience; enable the background alert to be notified after leaving.</span><div class="credits">Courtesy: FMIM Media</div></footer>
 </main>
 <section class="portrait-gate" id="portraitGate" hidden>
   <div class="portrait-card">
@@ -360,6 +450,7 @@ footer{color:#7F8999;font-size:.72rem;line-height:1.5}
 (()=>{
 'use strict';
 const API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/newyear-clock';
+const PUSH_API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/fmim-push';
 const API_KEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
 const $=id=>document.getElementById(id);
 let offset=0,target=Date.parse('2027-01-01T00:00:00+01:00'),serverOk=false,syncing=false,systemAlerted=false,overlayShown=false,themeShown=false;
@@ -368,6 +459,13 @@ let lastCueValue='';
 let torchTrack=null,torchStream=null,torchArmed=false,torchOn=false,torchTimer=null,torchBusy=false,torchWakeLock=null;
 const pad=n=>String(n).padStart(2,'0');
 const fmt=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(ms));
+function formatRemaining(ms){
+  const total=Math.max(0,Math.ceil(ms/1000));
+  const hours=Math.floor(total/3600);
+  const minutes=Math.floor((total%3600)/60);
+  const seconds=total%60;
+  return hours>0 ? pad(hours)+':'+pad(minutes)+':'+pad(seconds) : pad(Math.floor(total/60))+':'+pad(seconds);
+}
 
 // Midnight Cue-style Canvas fireworks, adapted for the lightweight public guest page.
 const fireworks = (() => {
@@ -435,13 +533,67 @@ const fireworks = (() => {
 })();
 
 function notificationState(){
-const b=$('notify'),help=$('notificationHelp');
-if(!window.isSecureContext||!('Notification'in window)){b.disabled=true;b.textContent='Notifications unavailable';help.textContent='This browser cannot grant system-notification permission here. The in-page midnight celebration still works while the page is open.';return}
-if(Notification.permission==='granted'){b.disabled=true;b.textContent='Notifications enabled';help.textContent='This device has allowed browser notifications. Keep this page open for the exact countdown alert.'}
-else if(Notification.permission==='denied'){b.disabled=true;b.textContent='Notifications blocked';help.textContent='Allow notifications for this site in your browser settings. The in-page celebration remains available.'}
-else{b.disabled=false;b.textContent='Enable notification'}
+  const b=$('notify'),help=$('notificationHelp');
+  const supported=window.isSecureContext&&('Notification'in window)&&('serviceWorker'in navigator)&&('PushManager'in window);
+  if(!supported){
+    b.disabled=true;b.textContent='Background alerts unavailable';
+    help.textContent='This browser does not support web push here. The in-page celebration still works while the countdown is open.';
+    return;
+  }
+  if(Notification.permission==='denied'){
+    b.disabled=true;b.textContent='Notifications blocked';
+    help.textContent='Notifications are blocked for this site. Allow them in your browser or app settings, then reload.';
+    return;
+  }
+  b.disabled=false;
+  b.textContent=Notification.permission==='granted'?'Enable background alert':'Enable midnight alert';
+  help.textContent='Tap once to register this phone for a midnight push alert. After registration, you may leave the app; the notification is sent by FMIM’s server.';
 }
-$('notify').addEventListener('click',async()=>{try{if('Notification'in window)await Notification.requestPermission()}catch(_){}notificationState()});
+function urlBase64ToUint8Array(base64String){
+  const padding='='.repeat((4-base64String.length%4)%4);
+  const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(base64);const output=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
+  return output;
+}
+async function enableMidnightPush(){
+  const button=$('notify');
+  if(!window.isSecureContext||!('Notification'in window)||!('PushManager'in window)||!('serviceWorker'in navigator)){
+    notificationState();return;
+  }
+  button.disabled=true;button.textContent='Preparing midnight alert…';
+  try{
+    let permission=Notification.permission;
+    if(permission!=='granted')permission=await Notification.requestPermission();
+    if(permission!=='granted')throw new Error('Notification permission was not granted.');
+    await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+    const registration=await navigator.serviceWorker.ready;
+    const configResponse=await fetch(PUSH_API+'?action=config',{cache:'no-store',headers:{apikey:API_KEY}});
+    if(!configResponse.ok)throw new Error('Could not load the FMIM push configuration.');
+    const config=await configResponse.json();
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription){
+      subscription=await registration.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(config.vapidPublicKey)
+      });
+    }
+    const saveResponse=await fetch(PUSH_API+'?action=subscribe',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',apikey:API_KEY},
+      body:JSON.stringify({subscription:subscription.toJSON()})
+    });
+    const saved=await saveResponse.json().catch(()=>({}));
+    if(!saveResponse.ok)throw new Error(saved.error||'The phone subscription could not be saved.');
+    button.textContent='Midnight alert enabled';
+    button.disabled=true;
+    $('notificationHelp').textContent='This phone is registered with FMIM. You can leave the app; the server will send a midnight notification. Delivery still depends on network and device notification settings.';
+  }catch(error){
+    button.disabled=false;button.textContent='Retry midnight alert';
+    $('notificationHelp').textContent=String(error&&error.message||'Could not enable the midnight alert.');
+  }
+}
+$('notify').addEventListener('click',enableMidnightPush);
 function setTorchStatus(message){$('torchStatus').textContent=message}
 function stopTorch(message='Flashlight stopped.'){
   if(torchTimer!==null){clearTimeout(torchTimer);torchTimer=null}
@@ -509,39 +661,47 @@ function startTorch(){
   flashStep();
 }
 const portraitQuery=window.matchMedia('(orientation: portrait) and (max-width: 900px)');
-let deferredInstallPrompt=null;
+let deferredInstallPrompt=null,immersiveMode=false;
 function syncOrientationGate(){
   $('portraitGate').hidden=!portraitQuery.matches;
+}
+function setImmersiveMode(enabled){
+  immersiveMode=!!enabled;
+  document.body.classList.toggle('immersive-mode',immersiveMode);
+  $('landscape').textContent=immersiveMode?'Full-screen active':'Enter full-screen landscape';
+}
+async function exitImmersiveLandscape(){
+  setImmersiveMode(false);
+  try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch(_){}
+  syncOrientationGate();
 }
 async function enterImmersiveLandscape(){
   const buttons=[$('landscape'),$('rotateNow')].filter(Boolean);
   buttons.forEach(b=>{b.disabled=true;b.textContent='Opening full screen…'});
-  let fullscreen=false,locked=false;
   try{
     if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
       await document.documentElement.requestFullscreen({navigationUI:'hide'});
-      fullscreen=true;
-    }else if(document.fullscreenElement)fullscreen=true;
-  }catch(_){}
-  try{
-    if(screen.orientation&&typeof screen.orientation.lock==='function'){
-      await screen.orientation.lock('landscape');locked=true;
     }
   }catch(_){}
+  try{
+    if(screen.orientation&&typeof screen.orientation.lock==='function')await screen.orientation.lock('landscape');
+  }catch(_){}
+  setImmersiveMode(true);
   buttons.forEach(b=>{b.disabled=false;b.textContent='Enter full-screen landscape'});
-  if(locked)$('status').textContent='Landscape orientation locked. Browser controls are hidden in full-screen mode.';
-  else if(fullscreen)$('status').textContent='Full-screen mode is active. If still upright, rotate your phone sideways.';
-  else $('status').textContent='Rotate your phone manually. For a browser-free display, install this page to your Home Screen and launch the installed app.';
   syncOrientationGate();
 }
 $('landscape').addEventListener('click',enterImmersiveLandscape);
 $('rotateNow').addEventListener('click',enterImmersiveLandscape);
+$('headerBrand').addEventListener('click',()=>{if(immersiveMode)exitImmersiveLandscape()});
+$('headerBrand').addEventListener('keydown',event=>{if(immersiveMode&&(event.key==='Enter'||event.key===' ')){event.preventDefault();exitImmersiveLandscape()}});
 if(portraitQuery.addEventListener)portraitQuery.addEventListener('change',syncOrientationGate);
 else portraitQuery.addListener(syncOrientationGate);
 window.addEventListener('orientationchange',syncOrientationGate);
 document.addEventListener('fullscreenchange',()=>{
-  $('landscape').textContent=document.fullscreenElement?'Full-screen active':'Enter full-screen landscape';
+  if(document.fullscreenElement)setImmersiveMode(true);
+  else if(immersiveMode)setImmersiveMode(false);
 });
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&immersiveMode)setImmersiveMode(false)});
 window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();deferredInstallPrompt=event;
   $('installButton').hidden=false;
@@ -580,8 +740,8 @@ function render(){
 const now=Date.now()+offset;
 $('stagePanel').dataset.phase=now<target-60000?'clock':now<target?'final-minute':now<target+1000?'zero-hold':'celebration';
 if(now<target-60000){
-$('label').textContent='CURRENT TIME · NIGERIA';$('digits').className='digits';$('digits').textContent=fmt(now);lastCueValue='';fireworks.stop();
-$('status').textContent='The live 60-second countdown will begin at 23:59:00 Nigeria time.';
+$('label').textContent='TIME REMAINING';$('digits').className='digits';$('digits').textContent=formatRemaining(target-now);lastCueValue='';fireworks.stop();
+$('status').textContent='Time remaining until 00:00:00 in Nigeria.';
 }else if(now<target){
 const remaining=Math.max(1,Math.ceil((target-now)/1000));
 $('label').textContent='THE FINAL 60 SECONDS';const cue=String(Math.min(60,remaining));$('digits').className=remaining<=10?'digits final animate-final-ten':'digits final';$('digits').textContent=cue;if(cue!==lastCueValue){$('digits').classList.remove('tick');void $('digits').offsetWidth;$('digits').classList.add('tick');lastCueValue=cue;}fireworks.stop();
