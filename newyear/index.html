@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./fmim-logo.webp">
 <meta name="description" content="Follow the live New Year countdown to 2027. Synchronised to Nigeria time.">
 <meta property="og:title" content="New Year Countdown 2027">
 <meta property="og:description" content="Join the final seconds to 2027. Follow live from your phone.">
@@ -32,54 +37,66 @@ header{display:flex;align-items:center;justify-content:space-between;text-align:
 .theme-overlay button{min-height:48px;padding:12px 22px;border-radius:12px;background:#f6c66b;color:#241805;font-weight:950}
 .theme-credit{color:#e9c776;font-size:.72rem;letter-spacing:.17em;font-weight:850;text-transform:uppercase;margin-top:18px}
 @media(orientation:landscape) and (max-height:580px){.theme-panel{padding:14px 22px;border-radius:18px}.theme-brand{font-size:.65rem}.theme-year{font-size:clamp(2.2rem,9vh,4.2rem);margin:5px}.theme-name{font-size:clamp(2.8rem,12vh,6rem)}.theme-verse{font-size:1.1rem;margin:8px auto;padding:6px 22px}.theme-subtitle{font-size:.58rem;margin-bottom:8px}.theme-overlay button{min-height:34px;padding:7px 14px;font-size:.75rem}.theme-credit{margin-top:8px;font-size:.58rem}}
-@media(orientation:portrait) and (max-width:900px){.theme-overlay{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);padding:10px}.theme-panel{padding:16px 20px;border-radius:18px}.theme-brand{font-size:clamp(.52rem,1.5vw,.78rem)}.theme-year{font-size:clamp(2.4rem,10vw,5rem);margin:5px}.theme-name{font-size:clamp(2.6rem,11vw,6.5rem)}.theme-verse{font-size:clamp(1rem,3vw,1.6rem);padding:6px 20px;margin:8px auto}.theme-subtitle{font-size:.58rem;margin-bottom:8px}.theme-overlay button{min-height:34px;padding:7px 14px;font-size:.72rem}.theme-credit{margin-top:8px;font-size:.55rem}}
-
-.kicker{font-size:.72rem;letter-spacing:.23em;font-weight:850;color:var(--gold);text-transform:uppercase}
-h1{font-size:clamp(1.4rem,4vw,2.5rem);letter-spacing:-.045em;margin:7px 0 3px}
-.sub{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
-button{min-height:46px;border:0;border-radius:12px;padding:11px 16px;background:var(--gold);color:#211708;font-weight:850;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-.panel{border:1px solid #ffffff25;border-radius:28px;background:linear-gradient(145deg,#161d29,#0d121b);box-shadow:0 20px 70px #0007;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(18px,4vw,42px);overflow:hidden}
-.label{font-size:clamp(.7rem,1.3vw,.95rem);color:var(--gold);font-weight:850;letter-spacing:.22em;margin-bottom:clamp(12px,2vh,22px)}
-.digits{font-size:clamp(4rem,17vw,13rem);font-weight:900;letter-spacing:-.075em;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap;max-width:100%}
-.digits.final{font-size:clamp(10rem,37vw,25rem);line-height:.8;letter-spacing:-.09em}
-.digits.zero{font-size:clamp(4rem,15vw,11rem);color:var(--gold)}
-.status{margin-top:clamp(12px,2vh,24px);font-size:clamp(.75rem,1.5vw,1.05rem);color:var(--muted);min-height:1.5em}
-.sync{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.76rem;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;background:#f1b75e;flex:0 0 auto}.dot.ok{background:#7ee0b1}
-.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #ffffff20;border-radius:16px;background:#111722}
-.controls p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.4;max-width:36rem}.torch-status{width:100%;font-size:.72rem;color:var(--muted);min-height:1em}
-footer{font-size:.72rem;color:#7f8999;line-height:1.5}
-.overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.96);backdrop-filter:blur(12px)}
-.overlay[hidden]{display:none}
-.card{width:min(100%,1000px);padding:clamp(28px,7vw,76px) 24px;border:1px solid rgba(246,198,107,.6);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(246,198,107,.22),transparent 58%),#101722;text-align:center}
-.card .stamp{color:var(--gold);font-weight:900;letter-spacing:.15em;font-size:clamp(1.1rem,3vw,2rem);margin:0 0 18px;font-variant-numeric:tabular-nums}
-.card h2{font-size:clamp(3rem,10vw,9rem);line-height:.88;letter-spacing:-.07em;margin:0 0 20px}
-.card p{font-size:clamp(1rem,2vw,1.4rem);color:#d1d7e1;margin:0 0 26px;line-height:1.5}.card .torch-warning{font-size:.8rem;color:#e7c979;margin:0 0 16px;line-height:1.4}
-@media(orientation:landscape) and (max-height:580px){
- body{padding:8px}main{height:calc(100svh - 16px);min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
- .sub,footer{display:none}h1{font-size:clamp(1rem,3vw,1.8rem);margin:3px 0}
- .kicker{font-size:.58rem}.panel{padding:8px 16px;border-radius:18px}
- .label{font-size:.62rem;margin-bottom:7px}.digits{font-size:clamp(4.5rem,17vw,10rem)}
- .digits.final{font-size:clamp(9rem,36vh,18rem)}.digits.zero{font-size:clamp(3.5rem,14vh,7rem)}
- .status{font-size:.75rem;margin-top:7px}.sync{font-size:.64rem;margin-top:5px}
- .controls{padding:6px;gap:7px}.controls p{display:none}.torch-status{font-size:.62rem}button{min-height:32px;padding:6px 10px;font-size:.72rem}
- .card{padding:22px 16px}.card h2{font-size:clamp(3rem,11vh,6rem);margin-bottom:10px}
- .card .stamp{font-size:1rem;margin-bottom:10px}.card p{font-size:.85rem;margin-bottom:12px}.card .torch-warning{font-size:.65rem;margin:0 0 8px}
-}
+/* True edge-to-edge landscape layout: no rotated portrait canvas. */
+html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{padding:0}
+main{width:100%;height:100vh;height:100svh;height:100dvh;min-height:0;max-width:none;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(6px,1.5vh,14px)}
+.panel{min-height:0;padding:clamp(8px,2.2vw,24px);border-radius:clamp(12px,2vw,22px)}
+.controls{padding:clamp(6px,1vw,12px);gap:clamp(6px,1vw,12px)}
+footer{margin:0;padding:0 8px 3px}
+.portrait-gate{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(246,198,107,.18),transparent 60%),#05070b;text-align:center}
+.portrait-gate[hidden]{display:none!important}
+.portrait-card{width:min(100%,560px);padding:clamp(24px,6vw,44px);border:1px solid rgba(246,198,107,.55);border-radius:24px;background:#101722;box-shadow:0 20px 80px #0009}
+.portrait-card .rotate-symbol{font-size:clamp(3rem,16vw,6rem);line-height:1.1;color:#f6c66b;margin-bottom:10px}
+.portrait-card h2{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.05;margin:8px 0 12px}
+.portrait-card p{font-size:clamp(.9rem,2.4vw,1rem);line-height:1.5;color:#cbd3df;margin:0 0 18px}
+.portrait-card .install-instructions{font-size:.78rem;color:#aeb7c5;margin-top:16px}
+.portrait-card button{min-height:48px;padding:12px 20px;border-radius:12px;background:#f6c66b;color:#211708;font-weight:900;border:0}
+.portrait-card button.install-action{margin-top:9px;background:#243244;color:#fff;border:1px solid #526175}
 @media(orientation:portrait) and (max-width:900px){
- html,body{width:100%;height:100%;min-height:0;overflow:hidden}
- body{display:block;padding:0}
- main{position:fixed;left:50%;top:50%;width:100dvh;height:100vw;min-height:0;transform:translate(-50%,-50%) rotate(90deg);padding:10px;grid-template-rows:auto minmax(0,1fr) auto;gap:7px}
- header{gap:8px}.sub,footer{display:none}h1{font-size:clamp(1rem,3vw,1.8rem);margin:3px 0}
- .kicker{font-size:clamp(.48rem,1.3vw,.7rem)}button{min-height:31px;padding:6px 9px;font-size:clamp(.55rem,1.2vw,.72rem)}
- .panel{padding:10px 16px;border-radius:18px}.label{font-size:clamp(.55rem,1.4vw,.8rem);margin-bottom:7px}
- .digits{font-size:clamp(4rem,16vw,9rem)}.digits.final{font-size:clamp(9rem,35vw,18rem)}
- .digits.zero{font-size:clamp(3.2rem,13vw,7rem)}.status{font-size:clamp(.62rem,1.45vw,.9rem);margin-top:7px}
- .sync{font-size:clamp(.53rem,1.1vw,.7rem);margin-top:5px}.controls{padding:5px;gap:7px}
- .controls p{display:none}.overlay{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);padding:10px}
- .card{padding:22px 16px;border-radius:20px}.card h2{font-size:clamp(3rem,10vw,7rem)}
- .card .stamp{font-size:clamp(.9rem,2vw,1.3rem);margin-bottom:10px}.card p{font-size:clamp(.72rem,1.9vw,1rem);margin-bottom:12px}
+  main{display:none}
+  .portrait-gate:not([hidden]){display:grid}
+}
+@media(orientation:landscape) and (max-height:560px){
+  main{height:100svh;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  header{gap:8px}
+  .church-logo{width:42px;height:42px}
+  .church-name{font-size:clamp(.53rem,1.1vw,.78rem);letter-spacing:.06em}
+  .header-credits{font-size:.46rem;margin-top:2px}
+  h1{font-size:clamp(.9rem,2.5vw,1.35rem);margin:2px 0}
+  .kicker{font-size:.48rem;letter-spacing:.14em}
+  .sub,footer{display:none}
+  .landscape-button{min-height:30px;padding:5px 8px;font-size:.62rem}
+  .panel{padding:5px 12px;border-radius:12px}
+  .label{font-size:.55rem;margin-bottom:4px}
+  .digits{font-size:clamp(4rem,16vw,9rem)}
+  .digits.final{font-size:clamp(8rem,34vh,16rem)}
+  .digits.zero{font-size:clamp(3rem,12vh,6rem)}
+  .status{font-size:.68rem;margin-top:4px}
+  .sync{font-size:.56rem;margin-top:3px}
+  .controls{padding:4px 7px;gap:5px;border-radius:10px}
+  .controls p{display:none}
+  .torch-status{font-size:.54rem}
+  button{min-height:28px;padding:4px 8px;font-size:.62rem}
+  .overlay{padding:6px}
+  .card{padding:14px 12px;border-radius:14px}
+  .card-brand{font-size:.68rem;margin-bottom:5px;gap:6px}
+  .card-brand img{width:38px;height:38px}
+  .card .kicker{font-size:.5rem}
+  .card .stamp{font-size:.78rem;margin:4px 0}
+  .card h2{font-size:clamp(2.6rem,9vw,5rem);margin:5px 0}
+  .card p{font-size:.68rem;margin:4px 0 8px}
+  .card .torch-warning{font-size:.55rem;margin:0 0 6px}
+  .card-credit{font-size:.54rem!important;margin:6px 0 0!important}
+  .theme-overlay{padding:6px}
+  .theme-panel{padding:10px 14px;border-radius:14px}
+  .theme-brand{font-size:.58rem}
+  .theme-year{font-size:clamp(2rem,8vh,3.5rem);margin:3px}
+  .theme-name{font-size:clamp(2.4rem,11vh,5.2rem)}
+  .theme-verse{font-size:.9rem;margin:5px auto;padding:4px 16px}
+  .theme-subtitle{font-size:.5rem;margin-bottom:5px}
+  .theme-overlay button{min-height:28px;padding:5px 10px;font-size:.6rem}
+  .theme-credit{margin-top:5px;font-size:.5rem}
 }
 @media(prefers-reduced-motion:no-preference){.dot.ok{animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.4}}}
 </style>
@@ -91,7 +108,7 @@ footer{font-size:.72rem;color:#7f8999;line-height:1.5}
 <img class="church-logo" src="./fmim-logo.webp" alt="Family Missions International Ministries logo">
 <div><div class="church-name">Family Missions International Ministries</div><div class="header-credits">Courtesy: FMIM Media</div><div class="kicker">Nigeria · West Africa Time</div><h1>New Year Countdown 2027</h1><p class="sub">A shared countdown for everyone, wherever you're watching from.</p></div>
 </div>
-<button id="landscape" type="button">Full-screen landscape</button>
+<button id="landscape" type="button">Enter full-screen landscape</button>
 </header>
 <section class="panel" aria-live="polite">
 <div class="label" id="label">CONNECTING TO THE TIME SERVER</div>
@@ -107,6 +124,17 @@ footer{font-size:.72rem;color:#7f8999;line-height:1.5}
 </section>
 <footer>Target: 1 January 2027 · 00:00:00 · Africa/Lagos (UTC+01:00). The countdown continues while this page is open. The celebration video on the main display is not streamed to phones.<div class="credits">Courtesy: FMIM Media</div></footer>
 </main>
+<section class="portrait-gate" id="portraitGate" hidden>
+  <div class="portrait-card">
+    <div class="rotate-symbol" aria-hidden="true">↻</div>
+    <div class="kicker">FMIM · NEW YEAR 2027</div>
+    <h2>Turn your phone sideways</h2>
+    <p>This countdown is designed for a true full-screen landscape display. Rotate your phone to landscape, then enter full screen to remove the browser controls.</p>
+    <button id="rotateNow" type="button">Enter landscape full screen</button>
+    <button id="installButton" class="install-action" type="button" hidden>Install FMIM Countdown</button>
+    <p class="install-instructions">For a display without address or tab bars: Android: Chrome menu → Install app or Add to Home screen. iPhone: Safari → Share → Add to Home Screen, then open it from the new Home Screen icon.</p>
+  </div>
+</section>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="happyTitle">
 <section class="card"><div class="card-brand"><img src="./fmim-logo.webp" alt="FMIM logo"><span>Family Missions International Ministries</span></div><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>The New Year has arrived! Before you leave, create a personal FMIM greeting flyer with your name and photo to share with family and friends.</p><p class="torch-warning">Flashlight mode is optional. Avoid using it if flashing lights may affect you. Tap below to stop the countdown and the flashlight.</p><button id="close" type="button">Stop countdown & create my FMIM flyer</button><p class="card-credit">Courtesy: FMIM Media</p></section>
 </div>
@@ -205,11 +233,54 @@ function startTorch(){
   setTorchStatus('Happy New Year! Flashlight blinking.');
   flashStep();
 }
-$('landscape').addEventListener('click',async()=>{
-try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(_){}
-try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}
-$('landscape').textContent='Landscape layout ready';
+const portraitQuery=window.matchMedia('(orientation: portrait) and (max-width: 900px)');
+let deferredInstallPrompt=null;
+function syncOrientationGate(){
+  $('portraitGate').hidden=!portraitQuery.matches;
+}
+async function enterImmersiveLandscape(){
+  const buttons=[$('landscape'),$('rotateNow')].filter(Boolean);
+  buttons.forEach(b=>{b.disabled=true;b.textContent='Opening full screen…'});
+  let fullscreen=false,locked=false;
+  try{
+    if(!document.fullscreenElement&&document.documentElement.requestFullscreen){
+      await document.documentElement.requestFullscreen({navigationUI:'hide'});
+      fullscreen=true;
+    }else if(document.fullscreenElement)fullscreen=true;
+  }catch(_){}
+  try{
+    if(screen.orientation&&typeof screen.orientation.lock==='function'){
+      await screen.orientation.lock('landscape');locked=true;
+    }
+  }catch(_){}
+  buttons.forEach(b=>{b.disabled=false;b.textContent='Enter full-screen landscape'});
+  if(locked)$('status').textContent='Landscape orientation locked. Browser controls are hidden in full-screen mode.';
+  else if(fullscreen)$('status').textContent='Full-screen mode is active. If still upright, rotate your phone sideways.';
+  else $('status').textContent='Rotate your phone manually. For a browser-free display, install this page to your Home Screen and launch the installed app.';
+  syncOrientationGate();
+}
+$('landscape').addEventListener('click',enterImmersiveLandscape);
+$('rotateNow').addEventListener('click',enterImmersiveLandscape);
+if(portraitQuery.addEventListener)portraitQuery.addEventListener('change',syncOrientationGate);
+else portraitQuery.addListener(syncOrientationGate);
+window.addEventListener('orientationchange',syncOrientationGate);
+document.addEventListener('fullscreenchange',()=>{
+  $('landscape').textContent=document.fullscreenElement?'Full-screen active':'Enter full-screen landscape';
 });
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();deferredInstallPrompt=event;
+  $('installButton').hidden=false;
+});
+$('installButton').addEventListener('click',async()=>{
+  if(!deferredInstallPrompt){$('permissionState').textContent='Use your browser menu → Add to Home Screen, then launch the installed countdown app.';return}
+  deferredInstallPrompt.prompt();
+  try{await deferredInstallPrompt.userChoice}catch(_){}
+  deferredInstallPrompt=null;$('installButton').hidden=true;
+});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
+}
+syncOrientationGate();
 $('close').addEventListener('click',()=>{stopTorch('Flashlight stopped. Opening your personal FMIM greeting…');window.location.href='./greeting.html'});
 $('themeClose').addEventListener('click',()=>{stopTorch('Flashlight stopped. Opening your personal FMIM greeting…');window.location.href='./greeting.html'});
 function notifyAtMidnight(){
