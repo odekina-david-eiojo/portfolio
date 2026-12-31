@@ -99,6 +99,36 @@ footer{margin:0;padding:0 8px 3px}
   .theme-credit{margin-top:5px;font-size:.5rem}
 }
 @media(prefers-reduced-motion:no-preference){.dot.ok{animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.4}}}
+ 
+/* Midnight Cue-inspired stage graphics: gold depth, typography, celebration and theme artwork. */
+.panel{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(229,193,88,.19) 0%,rgba(16,20,32,.58) 43%,#06070b 100%);
+  border:1px solid rgba(229,193,88,.22);box-shadow:inset 0 0 70px rgba(229,193,88,.035),0 16px 64px rgba(0,0,0,.28);
+}
+.panel:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 16% 18%,rgba(245,211,118,.10),transparent 24%),radial-gradient(circle at 84% 78%,rgba(245,211,118,.08),transparent 26%)}
+#label{color:#d8c58b;font-size:clamp(.72rem,1.45vw,1rem);font-weight:800;letter-spacing:.23em;text-transform:uppercase;margin-bottom:clamp(12px,2.4vh,25px);text-shadow:0 2px 16px #000}
+.digits{position:relative;z-index:1;font-size:clamp(5rem,17vw,14rem);font-weight:900;line-height:.92;letter-spacing:-.065em;color:#f7f7f3;font-variant-numeric:tabular-nums;text-shadow:0 5px 28px rgba(0,0,0,.8);white-space:nowrap}
+.digits.final{font-size:clamp(10rem,35vw,28rem);color:#f5d376;letter-spacing:-.085em;text-shadow:0 0 24px rgba(245,211,118,.35),0 8px 44px rgba(0,0,0,.85)}
+.digits.zero{font-size:clamp(4rem,15vw,12rem);color:#f5d376;letter-spacing:-.055em;text-shadow:0 0 38px rgba(245,211,118,.48),0 8px 44px rgba(0,0,0,.85)}
+.digits.tick{animation:midnight-number-pop .42s cubic-bezier(.2,.85,.25,1)}
+.status{position:relative;z-index:1;color:#b8bdc7;font-size:clamp(.75rem,1.5vw,1rem);margin-top:clamp(14px,2.4vh,26px);text-align:center}
+.sync{position:relative;z-index:1;margin-top:10px;color:#929aa8;font-size:.74rem}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#be8d38;margin-right:7px}.dot.ok{background:#9ad7a8;box-shadow:0 0 14px #9ad7a8}
+@keyframes midnight-number-pop{0%{opacity:.55;transform:scale(.82);filter:blur(4px)}65%{opacity:1;transform:scale(1.06);filter:blur(0)}100%{transform:scale(1)}}
+@keyframes stage-enter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes theme-arrive{from{opacity:0;transform:scale(.94) translateY(18px);filter:blur(8px)}to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+.overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:clamp(12px,3vw,34px);overflow:hidden;background:radial-gradient(ellipse at 50% 36%,rgba(146,101,38,.18),transparent 55%),rgba(2,4,8,.97);backdrop-filter:blur(8px)}
+.overlay[hidden],.theme-overlay[hidden]{display:none!important}
+#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:relative;z-index:2;width:min(92vw,920px);max-height:94dvh;overflow:auto;padding:clamp(22px,4vw,48px);border:1px solid rgba(229,193,88,.65);border-radius:28px;background:linear-gradient(145deg,rgba(18,23,32,.92),rgba(5,8,14,.94));box-shadow:0 24px 90px rgba(0,0,0,.65),0 0 60px rgba(229,193,88,.10);animation:stage-enter .65s ease-out both;text-align:center}
+.card h2{font-size:clamp(3rem,8vw,7.5rem);line-height:.92;letter-spacing:-.055em;color:#fff;font-weight:950;text-shadow:0 6px 30px rgba(0,0,0,.85);margin:14px 0}
+.theme-overlay{background:radial-gradient(circle at 50% 50%,rgba(245,211,118,.25) 0%,rgba(16,20,32,.92) 58%,#06070b 100%);z-index:1100}
+.theme-panel{width:min(96vw,1540px);height:min(96dvh,920px);padding:clamp(12px,2vw,26px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,16px);border:1px solid rgba(229,193,88,.7);border-radius:22px;background:rgba(6,7,11,.55);box-shadow:0 0 64px rgba(229,193,88,.18);animation:theme-arrive .85s cubic-bezier(.2,.8,.2,1) both}
+.theme-artwork{display:block;min-width:0;min-height:0;max-width:100%;max-height:calc(100% - 86px);width:auto;height:auto;object-fit:contain;border:2px solid rgba(229,193,88,.8);border-radius:12px;background:#fff6d9;box-shadow:0 0 64px rgba(229,193,88,.26)}
+.theme-credit{flex:0 0 auto;color:#f5d376;font-size:clamp(.58rem,1vw,.78rem);letter-spacing:.17em;font-weight:850;text-transform:uppercase;margin:0}
+@media(prefers-reduced-motion:reduce){.digits.tick,.card,.theme-panel{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -110,7 +140,7 @@ footer{margin:0;padding:0 8px 3px}
 </div>
 <button id="landscape" type="button">Enter full-screen landscape</button>
 </header>
-<section class="panel" aria-live="polite">
+<section class="panel" id="stagePanel" aria-live="polite">
 <div class="label" id="label">CONNECTING TO THE TIME SERVER</div>
 <div class="digits" id="digits">--:--:--</div>
 <div class="status" id="status">Synchronising your countdown…</div>
@@ -136,17 +166,13 @@ footer{margin:0;padding:0 8px 3px}
   </div>
 </section>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="happyTitle">
-<section class="card"><div class="card-brand"><img src="./fmim-logo.webp" alt="FMIM logo"><span>Family Missions International Ministries</span></div><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>The New Year has arrived! Before you leave, create a personal FMIM greeting flyer with your name and photo to share with family and friends.</p><p class="torch-warning">Flashlight mode is optional. Avoid using it if flashing lights may affect you. Tap below to stop the countdown and the flashlight.</p><button id="close" type="button">Stop countdown & create my FMIM flyer</button><p class="card-credit">Courtesy: FMIM Media</p></section>
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas><section class="card"><div class="card-brand"><img src="./fmim-logo.webp" alt="FMIM logo"><span>Family Missions International Ministries</span></div><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>The New Year has arrived! Before you leave, create a personal FMIM greeting flyer with your name and photo to share with family and friends.</p><p class="torch-warning">Flashlight mode is optional. Avoid using it if flashing lights may affect you. Tap below to stop the countdown and the flashlight.</p><button id="close" type="button">Stop countdown & create my FMIM flyer</button><p class="card-credit">Courtesy: FMIM Media</p></section>
 </div>
 <div class="theme-overlay" id="themeOverlay" hidden role="dialog" aria-modal="true" aria-label="FMIM official 2027 theme reveal">
   <section class="theme-panel">
-    <div class="theme-brand">Family Missions International Ministries</div>
-    <div class="theme-year">2027</div>
-    <div class="theme-name">ALL-ROUND POSSIBILITIES</div>
-    <div class="theme-verse">Luke 1:37</div>
-    <p class="theme-subtitle">Official theme reveal</p>
+    <img class="theme-artwork" src="./theme-2027.svg" alt="Family Missions International Ministries 2027 theme: All-Round Possibilities, Luke 1:37">
+    <div class="theme-credit">Family Missions International Ministries · Courtesy: FMIM Media</div>
     <button id="themeClose" type="button">Stop countdown &amp; create my FMIM flyer</button>
-    <div class="theme-credit">Courtesy: FMIM Media</div>
   </section>
 </div>
 <script>
@@ -156,9 +182,77 @@ const API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/newyear-clock';
 const API_KEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
 const $=id=>document.getElementById(id);
 let offset=0,target=Date.parse('2027-01-01T00:00:00+01:00'),serverOk=false,syncing=false,systemAlerted=false,overlayShown=false,themeShown=false;
+let lastCueValue='';
+
 let torchTrack=null,torchStream=null,torchArmed=false,torchOn=false,torchTimer=null,torchBusy=false,torchWakeLock=null;
 const pad=n=>String(n).padStart(2,'0');
 const fmt=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(ms));
+
+// Midnight Cue-style Canvas fireworks, adapted for the lightweight public guest page.
+const fireworks = (() => {
+  const canvas = $('fireworksCanvas');
+  const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  if (!canvas || !ctx) return { start(){}, stop(){} };
+  const palette=['#F5D376','#E5C158','#FFF2C6','#FFFFFF','#D9A73E'];
+  let width=0,height=0,raf=0,running=false,lastBurst=0,particles=[];
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const resize=()=>{
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    width=canvas.clientWidth||window.innerWidth;height=canvas.clientHeight||window.innerHeight;
+    canvas.width=Math.max(1,Math.floor(width*dpr));canvas.height=Math.max(1,Math.floor(height*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  };
+  const burst=(x,y,scale=1)=>{
+    const count=Math.round(52*scale),color=palette[Math.floor(Math.random()*palette.length)];
+    for(let i=0;i<count;i++){
+      const angle=Math.PI*2*i/count+(Math.random()-.5)*.1,speed=(1.8+Math.random()*4.6)*scale*(Math.min(width,height)/720);
+      particles.push({x,y,vx:Math.cos(angle)*Math.max(1.2,speed),vy:Math.sin(angle)*Math.max(1.2,speed),alpha:.95+Math.random()*.05,decay:.006+Math.random()*.007,size:(1.8+Math.random()*2.4)*scale,color:i%4===0?'#fff':color,twinkle:Math.random()>.65});
+    }
+    for(let i=0;i<16;i++){
+      const angle=Math.random()*Math.PI*2,speed=(.5+Math.random()*1.8)*scale;
+      particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,decay:.012+Math.random()*.01,size:2.2+Math.random()*1.8,color:'#FFF6D6',twinkle:false});
+    }
+  };
+  const backdrop=()=>{
+    ctx.fillStyle='#06070B';ctx.fillRect(0,0,width,height);
+    const glow=ctx.createRadialGradient(width*.5,height*.5,0,width*.5,height*.5,Math.max(width,height)*.62);
+    glow.addColorStop(0,'rgba(229,193,88,.22)');glow.addColorStop(.45,'rgba(229,193,88,.07)');glow.addColorStop(1,'rgba(6,7,11,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+  };
+  const frame=(now)=>{
+    if(!running)return;
+    ctx.fillStyle='rgba(6,7,11,.13)';ctx.fillRect(0,0,width,height);
+    if(now-lastBurst>820){
+      const left=Math.random()>.5,x=left?width*(.1+Math.random()*.28):width*(.62+Math.random()*.28),y=height*(.15+Math.random()*.52);
+      burst(x,y,.85+Math.random()*.4);
+      if(Math.random()>.5)burst(width*(.28+Math.random()*.44),height*(.12+Math.random()*.22),.75);
+      lastBurst=now;
+    }
+    const next=[];
+    for(const p of particles){
+      p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.032;p.alpha-=p.decay;
+      if(p.alpha>.025){
+        ctx.globalAlpha=Math.max(0,p.alpha*(p.twinkle?.6+Math.random()*.4:1));ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.size>2.2?10:4;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();next.push(p);
+      }
+    }
+    ctx.shadowBlur=0;ctx.globalAlpha=1;particles=next.slice(-1800);raf=requestAnimationFrame(frame);
+  };
+  const start=()=>{
+    if(running)return;canvas.style.display='block';resize();backdrop();particles=[];running=true;
+    if(!reduced){
+      burst(width*.19,height*.28,1.15);burst(width*.81,height*.26,1.15);burst(width*.3,height*.68,.85);burst(width*.72,height*.72,.9);
+      lastBurst=performance.now();raf=requestAnimationFrame(frame);
+    }
+  };
+  const stop=()=>{
+    running=false;if(raf)cancelAnimationFrame(raf);raf=0;particles=[];
+    ctx.clearRect(0,0,canvas.width,canvas.height);canvas.style.display='none';
+  };
+  window.addEventListener('resize',()=>{if(running){resize();backdrop()}});
+  return {start,stop};
+})();
+
 function notificationState(){
 const b=$('notify'),help=$('notificationHelp');
 if(!window.isSecureContext||!('Notification'in window)){b.disabled=true;b.textContent='Notifications unavailable';help.textContent='This browser cannot grant system-notification permission here. The in-page midnight celebration still works while the page is open.';return}
@@ -303,20 +397,21 @@ finally{syncing=false}
 }
 function render(){
 const now=Date.now()+offset;
+$('stagePanel').dataset.phase=now<target-60000?'clock':now<target?'final-minute':now<target+1000?'zero-hold':'celebration';
 if(now<target-60000){
-$('label').textContent='CURRENT TIME · NIGERIA';$('digits').className='digits';$('digits').textContent=fmt(now);
+$('label').textContent='CURRENT TIME · NIGERIA';$('digits').className='digits';$('digits').textContent=fmt(now);lastCueValue='';fireworks.stop();
 $('status').textContent='The live 60-second countdown will begin at 23:59:00 Nigeria time.';
 }else if(now<target){
 const remaining=Math.max(1,Math.ceil((target-now)/1000));
-$('label').textContent='THE FINAL 60 SECONDS';$('digits').className='digits final';$('digits').textContent=String(Math.min(60,remaining));
+$('label').textContent='THE FINAL 60 SECONDS';const cue=String(Math.min(60,remaining));$('digits').className='digits final';$('digits').textContent=cue;if(cue!==lastCueValue){$('digits').classList.remove('tick');void $('digits').offsetWidth;$('digits').classList.add('tick');lastCueValue=cue;}fireworks.stop();
 $('status').textContent='Get ready to welcome the New Year!';
 }else if(now<target+1000){
-$('label').textContent='MIDNIGHT';$('digits').className='digits zero';$('digits').textContent='00:00:00';
+$('label').textContent='MIDNIGHT';$('digits').className='digits zero';$('digits').textContent='00:00:00';fireworks.stop();
 $('status').textContent='Welcome to 2027.';
 notifyAtMidnight();
 startTorch();
 }else{
-$('label').textContent='A NEW YEAR HAS BEGUN';$('digits').className='digits';$('digits').textContent='HAPPY NEW YEAR!';
+$('label').textContent='A NEW YEAR HAS BEGUN';$('digits').className='digits';$('digits').textContent='HAPPY NEW YEAR!';fireworks.start();
 $('status').textContent='Wishing you a joyful and blessed 2027.';
 notifyAtMidnight();
 startTorch();
@@ -325,6 +420,7 @@ if(!overlayShown){overlayShown=true;$('overlay').hidden=false}
 if(now>=target+4500 && overlayShown && !themeShown){
   themeShown=true;
   $('overlay').hidden=true;
+  fireworks.stop();
   $('themeOverlay').hidden=false;
 }
 }
