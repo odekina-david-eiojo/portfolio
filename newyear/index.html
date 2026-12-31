@@ -121,13 +121,13 @@ function stopTorch(message='Flashlight stopped.'){
 }
 async function enableTorch(){
   const button=$('torchEnable');
-  let wakePromise=null;
-  if(navigator.wakeLock&&typeof navigator.wakeLock.request==='function'){
-    wakePromise=navigator.wakeLock.request('screen').catch(()=>null);
-  }
   if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     setTorchStatus('Flashlight control requires a secure HTTPS page and a supported browser.');
     return;
+  }
+  let wakePromise=null;
+  if(navigator.wakeLock&&typeof navigator.wakeLock.request==='function'){
+    wakePromise=navigator.wakeLock.request('screen').catch(()=>null);
   }
   button.disabled=true;button.textContent='Requesting camera permission…';
   try{
@@ -136,6 +136,7 @@ async function enableTorch(){
     const capabilities=track&&track.getCapabilities?track.getCapabilities():null;
     if(!track||!capabilities||!capabilities.torch){
       stream.getTracks().forEach(t=>t.stop());
+      if(wakePromise){const pendingLock=await wakePromise;if(pendingLock){try{await pendingLock.release()}catch(_){}}}
       button.disabled=false;button.textContent='Flashlight not supported';
       setTorchStatus('This phone/browser does not expose torch control. You can still follow the countdown.');
       return;
