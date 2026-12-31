@@ -77,7 +77,7 @@ footer{font-size:.72rem;color:#7f8999;line-height:1.5}
 <div class="sync"><span class="dot" id="dot"></span><span id="syncText">Checking accurate time</span></div>
 </section>
 <section class="controls">
-<p id="notificationHelp">Optional: enable your phone flashlight before midnight. At 00:00:00 it will blink until you stop the countdown. This requires camera permission and a browser that supports torch control.</p>
+<p id="notificationHelp">Optional: enable the phone flashlight before midnight. At 00:00:00 it will blink until you stop the countdown. Camera permission is used only to control the LED; no video is recorded or uploaded.</p>
 <button id="torchEnable" type="button">Enable phone flashlight</button>
 <button id="notify" type="button">Enable notification</button>
 <div id="torchStatus" class="torch-status" aria-live="polite">Flashlight is off.</div>
@@ -94,7 +94,7 @@ const API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/newyear-clock';
 const API_KEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
 const $=id=>document.getElementById(id);
 let offset=0,target=Date.parse('2027-01-01T00:00:00+01:00'),serverOk=false,syncing=false,systemAlerted=false,overlayShown=false;
-let torchTrack=null,torchStream=null,torchArmed=false,torchOn=false,torchTimer=null,torchBusy=false;
+let torchTrack=null,torchStream=null,torchArmed=false,torchOn=false,torchTimer=null,torchBusy=false,torchWakeLock=null;
 const pad=n=>String(n).padStart(2,'0');
 const fmt=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(ms));
 function notificationState(){
@@ -114,12 +114,17 @@ function stopTorch(message='Flashlight stopped.'){
   }
   if(torchStream){torchStream.getTracks().forEach(track=>track.stop());torchStream=null}
   torchTrack=null;
+  if(torchWakeLock){try{torchWakeLock.release().catch(()=>{})}catch(_){}torchWakeLock=null}
   $('torchEnable').disabled=false;
   $('torchEnable').textContent='Enable phone flashlight';
   if(message)setTorchStatus(message);
 }
 async function enableTorch(){
   const button=$('torchEnable');
+  let wakePromise=null;
+  if(navigator.wakeLock&&typeof navigator.wakeLock.request==='function'){
+    wakePromise=navigator.wakeLock.request('screen').catch(()=>null);
+  }
   if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     setTorchStatus('Flashlight control requires a secure HTTPS page and a supported browser.');
     return;
@@ -137,8 +142,9 @@ async function enableTorch(){
     }
     torchStream=stream;torchTrack=track;
     await torchTrack.applyConstraints({advanced:[{torch:false}]});
+    if(wakePromise)torchWakeLock=await wakePromise;
     torchArmed=true;button.disabled=true;button.textContent='Flashlight ready';
-    setTorchStatus('Flashlight ready. It will blink at midnight until you stop the countdown.');
+    setTorchStatus('Flashlight ready. It will blink at midnight until you stop the countdown. Keep this page open.');
   }catch(error){
     button.disabled=false;button.textContent='Enable phone flashlight';
     const denied=error&&['NotAllowedError','PermissionDeniedError','SecurityError'].includes(error.name);
@@ -210,7 +216,8 @@ if(!overlayShown){overlayShown=true;$('overlay').hidden=false}
 notificationState();sync();setInterval(sync,10000);setInterval(render,80);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){sync();render()}});
 window.addEventListener('focus',()=>{sync();render()});
-window.addEventListener('pagehide',()=>{if(torchTimer!==null)clearTimeout(torchTimer);if(torchTrack){try{torchTrack.applyConstraints({advanced:[{torch:false}]})}catch(_){}}if(torchStream)torchStream.getTracks().forEach(t=>t.stop())});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){sync();render();if(torchArmed&&navigator.wakeLock&&!torchWakeLock){try{torchWakeLock=await navigator.wakeLock.request('screen')}catch(_){}}}});
+window.addEventListener('pagehide',()=>{if(torchTimer!==null)clearTimeout(torchTimer);if(torchTrack){try{torchTrack.applyConstraints({advanced:[{torch:false}]})}catch(_){}}if(torchStream)torchStream.getTracks().forEach(t=>t.stop());if(torchWakeLock){try{torchWakeLock.release()}catch(_){}}});
 })();
 </script>
 </body>
