@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080a10">
+<meta name="theme-color" content="#0B0D11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
@@ -129,6 +132,186 @@ footer{margin:0;padding:0 8px 3px}
 .theme-credit{flex:0 0 auto;color:#f5d376;font-size:clamp(.58rem,1vw,.78rem);letter-spacing:.17em;font-weight:850;text-transform:uppercase;margin:0}
 @media(prefers-reduced-motion:reduce){.digits.tick,.card,.theme-panel{animation:none!important}}
 
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style id="midnight-cue-design-system">
+:root{
+  color-scheme:dark;
+  --bg:#0B0D11;
+  --surface:#13161D;
+  --surface-elevated:#191D26;
+  --hairline:#252B36;
+  --hairline-strong:#343C4B;
+  --champagne:#E5C158;
+  --champagne-hover:#F0CE6B;
+  --champagne-muted:#9F8536;
+  --text:#F4F5F7;
+  --muted:#A7B0C0;
+  font-family:"Outfit",ui-sans-serif,system-ui,sans-serif;
+}
+html,body,button,input,select,textarea{
+  font-family:"Outfit",ui-sans-serif,system-ui,sans-serif;
+}
+html,body{background:var(--bg);color:var(--text);letter-spacing:.005em}
+body{
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(229,193,88,.075),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,rgba(25,29,38,.65),transparent 58%),
+    var(--bg);
+}
+main{gap:clamp(8px,1.5vh,16px)}
+header{align-items:center}
+.church-logo{
+  border-radius:50%;
+  border:1px solid rgba(229,193,88,.75);
+  box-shadow:0 0 24px rgba(229,193,88,.16);
+  padding:3px;
+}
+.church-name{font-family:"Outfit",sans-serif;color:#F4F5F7;font-weight:700;letter-spacing:.085em}
+.header-credits{color:var(--champagne-muted);font-family:"Outfit",sans-serif}
+.kicker,#label,.theme-subtitle{
+  font-family:"Outfit",sans-serif;
+  color:#F5D376;
+  letter-spacing:.2em;
+  font-weight:700;
+}
+h1{font-family:"Outfit",sans-serif;font-weight:650;letter-spacing:-.035em}
+.panel{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:0;overflow:hidden;border:1px solid var(--hairline);
+  border-radius:clamp(14px,2.2vw,24px);
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(229,193,88,.16) 0%,rgba(19,22,29,.55) 44%,#06070B 100%);
+  box-shadow:inset 0 0 70px rgba(229,193,88,.035),0 18px 72px rgba(0,0,0,.32);
+}
+.panel:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 16% 18%,rgba(245,211,118,.09),transparent 24%),radial-gradient(circle at 84% 78%,rgba(245,211,118,.07),transparent 26%);
+}
+#label{
+  position:relative;z-index:1;
+  color:#F5D376;font-size:clamp(.66rem,1.4vw,.96rem);
+  font-weight:650;letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:clamp(12px,2.4vh,25px);text-shadow:0 2px 16px #000;
+}
+.digits{
+  position:relative;z-index:1;
+  font-family:"Outfit",ui-sans-serif,system-ui,sans-serif;
+  font-size:clamp(5rem,17vw,14rem);font-weight:700;line-height:.92;
+  letter-spacing:-.065em;color:#F4F5F7;
+  font-variant-numeric:tabular-nums lining-nums;
+  text-shadow:0 5px 28px rgba(0,0,0,.8);white-space:nowrap;
+}
+.digits.final{
+  font-size:clamp(10rem,35vw,28rem);
+  color:#F5D376;letter-spacing:-.085em;
+  text-shadow:0 0 24px rgba(245,211,118,.32),0 8px 44px rgba(0,0,0,.85);
+}
+.digits.zero{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:clamp(3.7rem,13.5vw,11rem);font-weight:700;
+  color:#F5D376;letter-spacing:-.055em;
+  text-shadow:0 0 38px rgba(245,211,118,.42),0 8px 44px rgba(0,0,0,.85);
+}
+.digits.tick{animation:midnight-number-pop .42s cubic-bezier(.2,.85,.25,1)}
+.animate-final-ten{animation:finalMinutePulse 1s cubic-bezier(.16,1,.3,1) infinite}
+.status{position:relative;z-index:1;color:#B8BDC7;font-size:clamp(.74rem,1.45vw,.98rem);margin-top:clamp(14px,2.4vh,26px);text-align:center}
+.sync{position:relative;z-index:1;margin-top:10px;color:#929AA8;font-family:"JetBrains Mono",monospace;font-size:clamp(.58rem,.86vw,.72rem);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--champagne-muted);margin-right:7px}
+.dot.ok{background:#9AD7A8;box-shadow:0 0 14px rgba(154,215,168,.65);animation:cueDotPulse 1.8s ease-in-out infinite}
+.controls{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  padding:clamp(8px,1.15vw,14px) clamp(10px,1.6vw,20px);
+  border:1px solid var(--hairline);border-radius:14px;
+  background:rgba(19,22,29,.92);box-shadow:0 8px 36px rgba(0,0,0,.2);
+  backdrop-filter:blur(14px);
+}
+.controls p{color:var(--muted);font-size:.78rem;line-height:1.45;max-width:34rem}
+button{
+  font-family:"Outfit",sans-serif;font-weight:650;letter-spacing:.005em;
+  border-radius:9px;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+button:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+#landscape,#rotateNow,#torchEnable,#notify,#installButton{
+  min-height:42px;padding:9px 14px;border:1px solid var(--hairline-strong);
+  background:var(--surface-elevated);color:#F4F5F7;
+}
+#landscape:hover,#rotateNow:hover,#torchEnable:hover,#notify:hover,#installButton:hover{
+  border-color:rgba(229,193,88,.72);background:#202530;box-shadow:0 0 0 3px rgba(229,193,88,.08);
+}
+#landscape:active,#rotateNow:active,#torchEnable:active,#notify:active{transform:scale(.985)}
+#torchEnable{border-color:rgba(229,193,88,.6);color:#F5D376}
+.torch-status{width:100%;color:#929AA8;font-family:"JetBrains Mono",monospace;font-size:.68rem;text-align:center}
+footer{color:#7F8999;font-size:.72rem;line-height:1.5}
+.credits{color:#9F8536;font-family:"Outfit",sans-serif;font-weight:700}
+.overlay{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+  padding:clamp(12px,3vw,34px);overflow:hidden;
+  background:radial-gradient(ellipse at 50% 36%,rgba(229,193,88,.14),transparent 55%),rgba(2,4,8,.97);
+  backdrop-filter:blur(10px);
+}
+.overlay[hidden],.theme-overlay[hidden]{display:none!important}
+#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card{
+  position:relative;z-index:2;width:min(92vw,920px);max-height:94dvh;overflow:auto;
+  padding:clamp(22px,4vw,48px);border:1px solid rgba(229,193,88,.55);border-radius:24px;
+  background:linear-gradient(145deg,rgba(19,22,29,.94),rgba(6,7,11,.97));
+  box-shadow:0 24px 90px rgba(0,0,0,.65),0 0 60px rgba(229,193,88,.08);
+  animation:subtleFadeIn .25s cubic-bezier(.16,1,.3,1) both;text-align:center;
+}
+.card h2{font-family:"Outfit",sans-serif;font-size:clamp(3rem,8vw,7.5rem);line-height:.92;letter-spacing:-.055em;color:#fff;font-weight:750;text-shadow:0 6px 30px rgba(0,0,0,.85);margin:14px 0}
+.card p{color:#D1D7E1;line-height:1.5}
+.card-credit{color:#F5D376!important}
+.theme-overlay{
+  background:radial-gradient(circle at 50% 50%,rgba(229,193,88,.22) 0%,rgba(19,22,29,.92) 58%,#06070B 100%);
+  z-index:1100;
+}
+.theme-panel{
+  width:min(96vw,1540px);height:min(96dvh,920px);
+  padding:clamp(12px,2vw,26px);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(8px,1.5vh,16px);border:1px solid rgba(229,193,88,.65);border-radius:20px;
+  background:rgba(6,7,11,.58);box-shadow:0 0 64px rgba(229,193,88,.16);
+  animation:themeRevealEnter .85s cubic-bezier(.16,1,.3,1) both;
+}
+.theme-artwork{
+  display:block;min-width:0;min-height:0;max-width:100%;max-height:calc(100% - 86px);
+  width:auto;height:auto;object-fit:contain;border:1px solid rgba(229,193,88,.72);
+  border-radius:10px;background:#FFF9E6;box-shadow:0 0 48px rgba(229,193,88,.22);
+}
+.theme-credit{flex:0 0 auto;color:#F5D376;font-family:"Outfit",sans-serif;font-size:clamp(.58rem,1vw,.78rem);letter-spacing:.17em;font-weight:750;text-transform:uppercase;margin:0}
+.portrait-gate{background:radial-gradient(ellipse at 50% 0%,rgba(229,193,88,.15),transparent 60%),#05070B}
+.portrait-card{
+  width:min(100%,560px);padding:clamp(24px,6vw,44px);
+  border:1px solid var(--hairline-strong);border-radius:20px;
+  background:linear-gradient(145deg,var(--surface),#0B0D11);
+  box-shadow:0 20px 80px #0009;
+}
+.portrait-card h2{font-family:"Outfit",sans-serif;font-weight:700}
+.portrait-card p{color:#B8BDC7}
+.portrait-card button{background:var(--champagne);color:#111;border:0;font-weight:750}
+.portrait-card button.install-action{background:var(--surface-elevated);color:#fff;border:1px solid var(--hairline-strong)}
+@keyframes subtleFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes finalMinutePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.035);opacity:.92}}
+@keyframes cueDotPulse{50%{opacity:.38}}
+@keyframes midnight-number-pop{0%{opacity:.55;transform:scale(.82);filter:blur(4px)}65%{opacity:1;transform:scale(1.06);filter:blur(0)}100%{transform:scale(1)}}
+@keyframes themeRevealEnter{0%{opacity:0;transform:scale(.94);filter:brightness(1.15)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@media(orientation:landscape) and (max-height:560px){
+  .church-logo{width:40px;height:40px}
+  .church-name{font-size:clamp(.5rem,1vw,.75rem);letter-spacing:.055em}
+  .header-credits{font-size:.45rem}
+  .digits{font-size:clamp(4rem,16vw,9rem)}
+  .digits.final{font-size:clamp(8rem,34vh,16rem)}
+  .digits.zero{font-size:clamp(3rem,12vh,6rem)}
+  .controls{padding:4px 7px;gap:5px}
+  .controls p{display:none}
+  button{min-height:28px;padding:4px 8px;font-size:.62rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .dot.ok,.digits.tick,.animate-final-ten,.card,.theme-panel{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -403,7 +586,7 @@ $('label').textContent='CURRENT TIME · NIGERIA';$('digits').className='digits';
 $('status').textContent='The live 60-second countdown will begin at 23:59:00 Nigeria time.';
 }else if(now<target){
 const remaining=Math.max(1,Math.ceil((target-now)/1000));
-$('label').textContent='THE FINAL 60 SECONDS';const cue=String(Math.min(60,remaining));$('digits').className='digits final';$('digits').textContent=cue;if(cue!==lastCueValue){$('digits').classList.remove('tick');void $('digits').offsetWidth;$('digits').classList.add('tick');lastCueValue=cue;}fireworks.stop();
+$('label').textContent='THE FINAL 60 SECONDS';const cue=String(Math.min(60,remaining));$('digits').className=remaining<=10?'digits final animate-final-ten':'digits final';$('digits').textContent=cue;if(cue!==lastCueValue){$('digits').classList.remove('tick');void $('digits').offsetWidth;$('digits').classList.add('tick');lastCueValue=cue;}fireworks.stop();
 $('status').textContent='Get ready to welcome the New Year!';
 }else if(now<target+1000){
 $('label').textContent='MIDNIGHT';$('digits').className='digits zero';$('digits').textContent='00:00:00';fireworks.stop();
