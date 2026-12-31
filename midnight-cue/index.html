@@ -152,7 +152,7 @@ function gate(){$('portrait').hidden=!mq.matches;}
 mq.addEventListener?.('change',gate);window.addEventListener('orientationchange',gate);gate();
 $('fullscreen').addEventListener('click',fullscreen);$('rotate').addEventListener('click',fullscreen);
 $('flash').addEventListener('click',enableFlash);
-$('notify').addEventListener('click',async()=>{if(!('Notification'in window)){toast('Notifications are unavailable');return;}const p=await Notification.requestPermission();$('statusline').textContent=p==='granted'?'Notifications enabled. Keep this page open for the in-page alert.':'Notifications not enabled.';});
+$('notify').addEventListener('click',async()=>{if(!('Notification'in window)){$('statusline').textContent='This browser does not support system notifications. The in-page celebration still works.';return;}const p=await Notification.requestPermission();$('statusline').textContent=p==='granted'?'Notifications enabled. Keep this page open for the in-page alert.':'Notifications not enabled.';});
 $('vibrate').addEventListener('click',()=>{manualVibrate=!manualVibrate;$('vibrate').textContent=manualVibrate?'Vibration enabled':'Enable vibration';});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('statusline').textContent='Countdown link copied.';}catch{$('statusline').textContent=location.href;}});
 $('stop').addEventListener('click',finish);$('theme-stop').addEventListener('click',finish);
