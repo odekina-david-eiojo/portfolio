@@ -8,8 +8,8 @@
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone", "minimal-ui"],
   "orientation": "landscape",
-  "background_color": "#080a10",
-  "theme_color": "#080a10",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
   "icons": [
     {
       "src": "./fmim-logo.webp",
