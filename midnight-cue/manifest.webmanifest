@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "FMIM Midnight Cue 2027",
+  "short_name": "FMIM Midnight Cue",
+  "description": "Full-screen landscape New Year countdown from Family Missions International Ministries.",
+  "start_url": "./?view=follow",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    { "src": "../newyear/fmim-logo.webp", "sizes": "any", "type": "image/webp", "purpose": "any" }
+  ]
+}
