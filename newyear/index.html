@@ -83,7 +83,7 @@ footer{font-size:.72rem;color:#7f8999;line-height:1.5}
 <footer>Target: 1 January 2027 · 00:00:00 · Africa/Lagos (UTC+01:00). The countdown continues while this page is open. The celebration video on the main display is not streamed to phones.</footer>
 </main>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="happyTitle">
-<section class="card"><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>Welcome to 2027. May the year ahead be full of purpose, joy and new beginnings.</p><button id="close" type="button">Celebrate!</button></section>
+<section class="card"><div class="kicker">Midnight · Nigeria time</div><div class="stamp">00:00:00</div><h2 id="happyTitle">HAPPY NEW YEAR!</h2><p>The New Year has arrived! Before you leave, create a personal FMIM greeting flyer with your name and photo to share with family and friends.</p><button id="close" type="button">Stop countdown & create my FMIM flyer</button></section>
 </div>
 <script>
 (()=>{
@@ -107,7 +107,7 @@ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)a
 try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}
 $('landscape').textContent='Landscape layout ready';
 });
-$('close').addEventListener('click',()=>$('overlay').hidden=true);
+$('close').addEventListener('click',()=>{window.location.href='./greeting.html'});
 function notifyAtMidnight(){
 if(systemAlerted)return;systemAlerted=true;
 if(window.isSecureContext&&'Notification'in window&&Notification.permission==='granted'){
