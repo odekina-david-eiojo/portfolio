@@ -54,6 +54,7 @@ footer{text-align:center;color:#68768d;font-size:clamp(.5rem,.85vw,.67rem);paddi
 .theme-view[hidden]{display:none!important}
 .theme-box{width:min(100%,1350px);padding:clamp(20px,4vw,52px);border:2px solid #dfb759;border-radius:28px;background:linear-gradient(145deg,#0d4a2d,#07180f);box-shadow:0 24px 90px #000a}
 .theme-logo{width:clamp(50px,7vw,90px);height:clamp(50px,7vw,90px);object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.theme-poster{display:block;width:min(92%,1160px);max-height:58vh;object-fit:contain;margin:12px auto 6px;border-radius:8px;box-shadow:0 14px 38px #0008}
 .theme-fmim{font-size:clamp(.68rem,1.6vw,1.1rem);font-weight:900;letter-spacing:.13em;color:#fff0d0;text-transform:uppercase}
 .theme-year{font-size:clamp(3.8rem,13vw,10rem);font-weight:950;color:#f4cc69;line-height:.95;text-shadow:0 5px 0 #8a5f16;margin:10px}
 .theme-title{font-size:clamp(2.6rem,10vw,9rem);font-weight:1000;letter-spacing:-.06em;line-height:.9;color:#fff8e8;text-shadow:0 5px 0 #a96c14,0 14px 35px #0008}
@@ -101,7 +102,7 @@ footer{text-align:center;color:#68768d;font-size:clamp(.5rem,.85vw,.67rem);paddi
 <section class="portrait" id="portrait" hidden><div class="portrait-card"><div class="rotate">↻</div><div class="theme-fmim">FMIM · NEW YEAR 2027</div><h2>Turn your phone sideways</h2><p>This is a true landscape countdown, not a portrait page rotated sideways. Rotate your phone to landscape, then enter full screen.</p><button class="primary" id="rotate">Enter full-screen landscape</button><p>Add this page to your Home Screen and launch it there to hide the browser address and tab bars. iPhone: Safari → Share → Add to Home Screen.</p></div></section>
 <div class="flash-screen" id="screen-flash"></div>
 <section class="overlay" id="alert" hidden><div class="card"><div class="card-brand"><img src="../newyear/fmim-logo.webp" alt=""><span>Family Missions International Ministries</span></div><h1>HAPPY NEW YEAR!</h1><p class="theme-label">2027 · ALL-ROUND POSSIBILITIES · LUKE 1:37</p><p id="celebrate-text">The New Year has arrived. Celebrate with FMIM!</p><button class="primary stop" id="stop">Stop celebration & create my FMIM flyer</button><p class="theme-credit">COURTESY: FMIM MEDIA</p></div></section>
-<section class="theme-view" id="theme-view" hidden><div class="theme-box"><img class="theme-logo" src="../newyear/fmim-logo.webp" alt="FMIM"><div class="theme-fmim">Family Missions International Ministries · Official 2027 Theme</div><div class="theme-year">2027</div><div class="theme-title">ALL-ROUND<br>POSSIBILITIES</div><div class="theme-verse">Luke 1:37</div><button class="primary" id="theme-stop">Stop & create my FMIM flyer</button><span class="theme-credit">COURTESY: FMIM MEDIA</span></div></section>
+<section class="theme-view" id="theme-view" hidden><div class="theme-box"><img class="theme-poster" src="./assets/fmim-theme-2027.webp" alt="Family Missions International Ministries official 2027 theme: All-Round Possibilities, Luke 1:37"><button class="primary" id="theme-stop">Stop & create my FMIM flyer</button><span class="theme-credit">COURTESY: FMIM MEDIA</span></div></section>
 <script>
 (()=>{'use strict';
 const API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/newyear-clock',APIKEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
