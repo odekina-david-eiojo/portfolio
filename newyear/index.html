@@ -128,12 +128,12 @@ finally{syncing=false}
 }
 function render(){
 const now=Date.now()+offset;
-if(now<target-10000){
+if(now<target-60000){
 $('label').textContent='CURRENT TIME · NIGERIA';$('digits').className='digits';$('digits').textContent=fmt(now);
-$('status').textContent='Counting down to 1 January 2027 at midnight.';
+$('status').textContent='The live 60-second countdown will begin at 23:59:00 Nigeria time.';
 }else if(now<target){
 const remaining=Math.max(1,Math.ceil((target-now)/1000));
-$('label').textContent='THE FINAL SECONDS';$('digits').className='digits final';$('digits').textContent=String(Math.min(10,remaining));
+$('label').textContent='THE FINAL 60 SECONDS';$('digits').className='digits final';$('digits').textContent=String(Math.min(60,remaining));
 $('status').textContent='Get ready to welcome the New Year!';
 }else if(now<target+1000){
 $('label').textContent='MIDNIGHT';$('digits').className='digits zero';$('digits').textContent='00:00:00';
