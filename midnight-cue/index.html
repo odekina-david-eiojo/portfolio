@@ -1,21 +1,165 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
-<meta name="description" content="FMIM Midnight Cue — New Year countdown, external display, phone follower and personalised greeting.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="../newyear/fmim-logo.webp">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14"><meta name="description" content="Join the Family Missions International Ministries New Year countdown and 2027 theme reveal.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="../newyear/fmim-logo.webp">
 <title>FMIM Midnight Cue · 2027</title>
-<link rel="stylesheet" href="./styles.css">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#101827;--gold:#f3c96b;--cream:#fff8e8;--muted:#aab5c8;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:#f7f8fb;overscroll-behavior:none}
+button{font:inherit;font-weight:850;cursor:pointer;border:1px solid #6b72804d;border-radius:12px;padding:11px 16px;min-height:44px;color:#fff;background:#1b293d}
+button.primary{background:var(--gold);border-color:var(--gold);color:#201807}
+button:disabled{opacity:.55;cursor:default}
+#app{width:100%;height:100dvh;min-height:100%;background:radial-gradient(ellipse at 50% 0%,rgba(139,103,38,.24),transparent 55%),#070b14}
+main{height:100%;width:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(7px,1.2vh,15px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:clamp(8px,1.5vw,20px) clamp(10px,2vw,28px) 0}
+.brand{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);min-width:0}
+.brand img{width:clamp(42px,6vw,78px);height:clamp(42px,6vw,78px);object-fit:contain;background:#fff;border-radius:12px;padding:3px;flex:none}
+.brand strong{display:block;font-size:clamp(.62rem,1.45vw,1rem);letter-spacing:.1em;line-height:1.18;color:#f7ebcf;text-transform:uppercase}
+.brand small{display:block;font-size:clamp(.48rem,.9vw,.68rem);letter-spacing:.13em;color:#d6b56c;font-weight:850;margin-top:4px}
+.brand .sub{color:#91a0b6;font-size:clamp(.55rem,1vw,.74rem);margin-top:4px;letter-spacing:.04em}
+.head-actions{display:flex;gap:7px;align-items:center;flex:none}
+.head-actions button{font-size:clamp(.62rem,1vw,.8rem);min-height:36px;padding:7px 11px}
+.panel{min-height:0;margin:0 clamp(8px,1.8vw,26px);border:1px solid #ffffff20;border-radius:clamp(16px,2.5vw,30px);background:linear-gradient(145deg,rgba(22,32,49,.97),rgba(10,16,26,.97));box-shadow:0 22px 70px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(10px,2.5vw,34px);overflow:hidden}
+.phase{color:var(--gold);font-size:clamp(.65rem,1.5vw,1rem);font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:clamp(5px,1.2vh,16px)}
+.digits{font-size:clamp(4rem,17vw,15rem);font-weight:950;line-height:.86;letter-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 8px 36px #0008}
+.digits.final{font-size:clamp(9rem,34vw,27rem);color:#fff8e8}
+.digits.zero{font-size:clamp(4.5rem,16vw,13rem);color:var(--gold)}
+.caption{margin-top:clamp(8px,1.8vh,20px);font-size:clamp(.72rem,1.7vw,1.15rem);color:#c4cede;letter-spacing:.025em}
+.sync{display:flex;align-items:center;gap:8px;color:#8e9bb0;font-size:clamp(.57rem,1.1vw,.77rem);margin-top:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d6a448}.dot.ok{background:#6ce0ae}.dot.off{background:#dd746e}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:0 10px 8px}
+.controls button{font-size:clamp(.62rem,1vw,.78rem);min-height:36px;padding:7px 12px}
+.statusline{flex-basis:100%;text-align:center;color:#8998ad;font-size:.7rem;min-height:1em}
+footer{text-align:center;color:#68768d;font-size:clamp(.5rem,.85vw,.67rem);padding:0 8px 5px;letter-spacing:.06em}
+.credit{display:block;color:#b89a61;font-weight:850;letter-spacing:.15em;margin-top:4px}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:clamp(12px,3vw,32px);background:radial-gradient(ellipse at 50% 0%,rgba(231,186,88,.25),transparent 58%),rgba(3,7,13,.98)}
+.overlay[hidden],.portrait[hidden]{display:none!important}
+.card{width:min(100%,1100px);padding:clamp(22px,5vw,56px);border:1px solid #eac46d99;border-radius:26px;background:linear-gradient(145deg,#152b22,#09150f);box-shadow:0 30px 100px #000b}
+.card-brand{display:flex;justify-content:center;align-items:center;gap:12px;color:#f8edd4;font-size:clamp(.7rem,1.8vw,1.2rem);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.card-brand img{width:clamp(42px,7vw,76px);height:clamp(42px,7vw,76px);object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.card h1{font-size:clamp(3rem,11vw,10rem);line-height:.88;letter-spacing:-.065em;margin:20px 0 12px;color:#fff7e4;text-shadow:0 5px 0 #a76c18,0 16px 42px #0008}
+.card p{font-size:clamp(.86rem,2vw,1.3rem);line-height:1.5;color:#d4decf;margin:10px auto;max-width:850px}
+.theme-label{color:var(--gold)!important;font-weight:900;letter-spacing:.08em}
+.card .stop{margin-top:14px;min-height:50px;padding:12px 22px}
+.portrait{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#050810;padding:22px;text-align:center}
+.portrait-card{width:min(100%,520px);padding:30px;border-radius:24px;border:1px solid #f0c86f77;background:#101827;box-shadow:0 25px 90px #000a}
+.rotate{font-size:4.5rem;color:var(--gold);line-height:1}
+.portrait h2{font-size:clamp(1.7rem,7vw,2.6rem);margin:12px 0}
+.portrait p{color:#b7c3d4;line-height:1.55}
+.flash-screen{position:fixed;inset:0;z-index:42;background:#fff;opacity:0;pointer-events:none;transition:opacity .08s linear}.flash-screen.on{opacity:.82}
+.theme-view{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(234,187,78,.22),transparent 60%),#06130c}
+.theme-view[hidden]{display:none!important}
+.theme-box{width:min(100%,1350px);padding:clamp(20px,4vw,52px);border:2px solid #dfb759;border-radius:28px;background:linear-gradient(145deg,#0d4a2d,#07180f);box-shadow:0 24px 90px #000a}
+.theme-logo{width:clamp(50px,7vw,90px);height:clamp(50px,7vw,90px);object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.theme-fmim{font-size:clamp(.68rem,1.6vw,1.1rem);font-weight:900;letter-spacing:.13em;color:#fff0d0;text-transform:uppercase}
+.theme-year{font-size:clamp(3.8rem,13vw,10rem);font-weight:950;color:#f4cc69;line-height:.95;text-shadow:0 5px 0 #8a5f16;margin:10px}
+.theme-title{font-size:clamp(2.6rem,10vw,9rem);font-weight:1000;letter-spacing:-.06em;line-height:.9;color:#fff8e8;text-shadow:0 5px 0 #a96c14,0 14px 35px #0008}
+.theme-verse{display:inline-block;margin:20px auto;padding:10px 28px;border-radius:99px;background:#092c8b;border:2px solid #e8bb4d;color:white;font-size:clamp(1.2rem,3.2vw,2.5rem);font-weight:950}
+.theme-credit{display:block;color:#e9c776;font-size:.72rem;letter-spacing:.16em;font-weight:900;margin-top:14px}
+.theme-actions{margin-top:14px}
+@media(orientation:portrait) and (max-width:900px){
+  main{display:none}
+  .portrait:not([hidden]){display:grid}
+}
+@media(orientation:landscape) and (max-height:560px){
+  header{padding:4px 8px 0;gap:6px}
+  .brand img{width:38px;height:38px}.brand strong{font-size:.53rem}.brand small{font-size:.45rem;margin-top:2px}.brand .sub{display:none}
+  .head-actions button{font-size:.58rem;min-height:28px;padding:4px 8px}
+  .panel{margin:0 7px;border-radius:13px;padding:5px}
+  .phase{font-size:.53rem;margin-bottom:3px}
+  .digits{font-size:clamp(4.2rem,16vw,10rem)}
+  .digits.final{font-size:clamp(8rem,34vh,17rem)}
+  .digits.zero{font-size:clamp(3.4rem,13vh,7rem)}
+  .caption{font-size:.68rem;margin-top:5px}.sync{font-size:.53rem;margin-top:4px}
+  .controls{padding:0 5px 3px;gap:4px}.controls button{font-size:.57rem;min-height:27px;padding:4px 8px}
+  footer{display:none}
+  .card{padding:16px 14px;border-radius:14px}.card-brand{font-size:.6rem;gap:6px}.card-brand img{width:34px;height:34px}
+  .card h1{font-size:clamp(2.6rem,9vw,5.5rem);margin:7px}.card p{font-size:.65rem;margin:5px auto}.card .stop{min-height:30px;padding:5px 12px;font-size:.65rem}
+  .theme-box{padding:12px 18px;border-radius:14px}.theme-logo{width:36px;height:36px}.theme-fmim{font-size:.52rem}.theme-year{font-size:clamp(2.4rem,9vh,4rem);margin:4px}.theme-title{font-size:clamp(2.6rem,12vh,6rem)}.theme-verse{font-size:.85rem;margin:6px auto;padding:4px 18px}.theme-credit{margin-top:5px;font-size:.5rem}
+}
+@media(prefers-reduced-motion:no-preference){.dot.ok{animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.4}}}
+</style>
 </head>
 <body>
-<div id="app" aria-live="off"></div>
-<div id="toast-host" aria-live="polite" aria-atomic="true"></div>
-<script src="./config.js"></script>
-<script type="module" src="./app.js"></script>
-</body>
-</html>
+<div id="app">
+<main>
+<header>
+<div class="brand"><img src="../newyear/fmim-logo.webp" alt="FMIM logo"><div><strong>Family Missions International Ministries</strong><small>Courtesy: FMIM Media</small><div class="sub">NEW YEAR COUNTDOWN · NIGERIA (UTC+01:00)</div></div></div>
+<div class="head-actions"><button id="fullscreen">Full screen</button></div>
+</header>
+<section class="panel" aria-live="polite"><div class="phase" id="phase">SYNCHRONISING OFFICIAL TIME</div><div class="digits" id="digits">--:--:--</div><div class="caption" id="caption">Preparing your countdown…</div><div class="sync"><span class="dot" id="dot"></span><span id="sync-text">Connecting to the FMIM time service</span></div></section>
+<section class="controls">
+<button id="flash">Enable celebration flash</button><button id="notify">Enable notification</button><button id="vibrate">Enable vibration</button><button id="copy">Copy link</button>
+<div class="statusline" id="statusline">Keep this page open for the midnight celebration.</div>
+</section>
+<footer>Synchronised to Africa/Lagos · 1 January 2027 · 00:00:00<span class="credit">Courtesy: FMIM Media</span></footer>
+</main>
+</div>
+<section class="portrait" id="portrait" hidden><div class="portrait-card"><div class="rotate">↻</div><div class="theme-fmim">FMIM · NEW YEAR 2027</div><h2>Turn your phone sideways</h2><p>This is a true landscape countdown, not a portrait page rotated sideways. Rotate your phone to landscape, then enter full screen.</p><button class="primary" id="rotate">Enter full-screen landscape</button><p>Add this page to your Home Screen and launch it there to hide the browser address and tab bars. iPhone: Safari → Share → Add to Home Screen.</p></div></section>
+<div class="flash-screen" id="screen-flash"></div>
+<section class="overlay" id="alert" hidden><div class="card"><div class="card-brand"><img src="../newyear/fmim-logo.webp" alt=""><span>Family Missions International Ministries</span></div><h1>HAPPY NEW YEAR!</h1><p class="theme-label">2027 · ALL-ROUND POSSIBILITIES · LUKE 1:37</p><p id="celebrate-text">The New Year has arrived. Celebrate with FMIM!</p><button class="primary stop" id="stop">Stop celebration & create my FMIM flyer</button><p class="theme-credit">COURTESY: FMIM MEDIA</p></div></section>
+<section class="theme-view" id="theme-view" hidden><div class="theme-box"><img class="theme-logo" src="../newyear/fmim-logo.webp" alt="FMIM"><div class="theme-fmim">Family Missions International Ministries · Official 2027 Theme</div><div class="theme-year">2027</div><div class="theme-title">ALL-ROUND<br>POSSIBILITIES</div><div class="theme-verse">Luke 1:37</div><button class="primary" id="theme-stop">Stop & create my FMIM flyer</button><span class="theme-credit">COURTESY: FMIM MEDIA</span></div></section>
+<script>
+(()=>{'use strict';
+const API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/newyear-clock',APIKEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
+const q=new URLSearchParams(location.search),fallback=Date.parse('2027-01-01T00:00:00+01:00');
+const targetParam=Number(q.get('target')),target=Number.isFinite(targetParam)&&targetParam>0?targetParam:fallback;
+const themeDelay=Math.max(2000,Math.min(120000,Number(q.get('themeDelay'))||12000));
+const zeroHold=Math.max(500,Math.min(5000,Number(q.get('zeroHold'))||1200));
+const flashEnabled=q.get('flash')!=='0';
+const $=id=>document.getElementById(id);
+let offset=0,serverSynced=false,syncBusy=false,lastSecond=null,alertShown=false,themeShown=false,readyFlash=false,torchStream=null,torchTrack=null,screenFlash=false,flashTimer=null,torchOn=false,wakeLock=null,manualVibrate=false;
+const now=()=>Date.now()+offset;
+const fmt=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(t));
+function status(ok,message){$('dot').className='dot '+(ok?'ok':'off');$('sync-text').textContent=message;}
+async function sync(){
+ if(syncBusy)return;syncBusy=true;const start=performance.now();
+ try{const u=new URL(API);u.searchParams.set('targetMs',String(target));const r=await fetch(u,{cache:'no-store',headers:{apikey:APIKEY}});if(!r.ok)throw Error('Clock endpoint '+r.status);const data=await r.json();const rtt=performance.now()-start;if(!Number.isFinite(Number(data.serverNowMs)))throw Error('Invalid time response');
+ const estimate=Number(data.serverNowMs)+rtt/2-Date.now();offset=serverSynced?offset*.35+estimate*.65:estimate;serverSynced=true;status(true,'Server time synchronised · '+Math.round(rtt)+' ms round trip');
+ }catch{serverSynced=false;status(false,'Using this device clock · server sync unavailable');}
+ finally{syncBusy=false;}
+}
+async function keepAwake(){try{if(navigator.wakeLock?.request)wakeLock=await navigator.wakeLock.request('screen');}catch{}}
+async function enableFlash(){
+ if(readyFlash)return;await keepAwake();
+ if(navigator.mediaDevices?.getUserMedia){try{torchStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});torchTrack=torchStream.getVideoTracks()[0];const caps=torchTrack?.getCapabilities?.();if(caps?.torch){await torchTrack.applyConstraints({advanced:[{torch:false}]});readyFlash=true;$('flash').textContent='Flashlight armed';$('statusline').textContent='Phone LED is ready. It will blink at midnight.';return;}torchStream.getTracks().forEach(t=>t.stop());torchStream=null;torchTrack=null;}catch{if(torchStream)torchStream.getTracks().forEach(t=>t.stop());torchStream=null;torchTrack=null;}}
+ readyFlash=true;screenFlash=true;$('flash').textContent='Screen flash armed';$('statusline').textContent='LED control unavailable; screen-light flash is armed.';
+}
+async function blink(){
+ if(!readyFlash||flashTimer)return;let on=false;
+ const step=async()=>{if(!readyFlash){flashTimer=null;return;}on=!on;if(torchTrack){try{await torchTrack.applyConstraints({advanced:[{torch:on}]});}catch{torchTrack=null;screenFlash=true;}}if(screenFlash)$('screen-flash').classList.toggle('on',on);flashTimer=setTimeout(step,650);};step();
+}
+function stopFlash(){readyFlash=false;if(flashTimer){clearTimeout(flashTimer);flashTimer=null;}if(torchTrack){try{torchTrack.applyConstraints({advanced:[{torch:false}]})}catch{}}if(torchStream)torchStream.getTracks().forEach(t=>t.stop());torchStream=null;torchTrack=null;$('screen-flash').classList.remove('on');if(wakeLock){try{wakeLock.release()}catch{}wakeLock=null;}}
+async function alertAtMidnight(){
+ if(alertShown)return;alertShown=true;$('alert').hidden=false;if(flashEnabled&&readyFlash)blink();if(navigator.vibrate)navigator.vibrate([250,140,250,140,600]);if(window.isSecureContext&&'Notification'in window&&Notification.permission==='granted'){try{new Notification('Happy New Year from FMIM',{body:'00:00:00 · 2027 All-Round Possibilities · Luke 1:37',tag:'fmim-new-year-2027'});}catch{}}
+}
+function showTheme(){if(themeShown)return;themeShown=true;$('alert').hidden=true;$('theme-view').hidden=false;}
+function finish(){stopFlash();location.href='../newyear/greeting.html';}
+function render(){
+ const t=now(),remaining=Math.ceil((target-t)/1000);
+ if(t<target-60000){$('phase').textContent='CURRENT TIME · NIGERIA';$('digits').className='digits';$('digits').textContent=fmt(t);$('caption').textContent='The final 60-second countdown begins at '+fmt(target-60000)+'.';}
+ else if(t<target){const n=Math.max(1,Math.min(60,remaining));$('phase').textContent=n<=10?'THE FINAL TEN SECONDS':'THE FINAL 60 SECONDS';$('digits').className='digits final';$('digits').textContent=String(n);$('caption').textContent=n<=10?'Get ready to welcome the New Year!':'Family Missions International Ministries';if(lastSecond!==n&&n<=10&&manualVibrate&&navigator.vibrate)navigator.vibrate(35);lastSecond=n;}
+ else if(t<target+zeroHold){$('phase').textContent='MIDNIGHT · NIGERIA TIME';$('digits').className='digits zero';$('digits').textContent='00:00:00';$('caption').textContent='WELCOME TO 2027';alertAtMidnight();}
+ else if(t<target+themeDelay){$('phase').textContent='THE NEW YEAR HAS ARRIVED';$('digits').className='digits';$('digits').textContent='HAPPY NEW YEAR!';$('caption').textContent='2027 · ALL-ROUND POSSIBILITIES · LUKE 1:37';alertAtMidnight();}
+ else{ $('phase').textContent='OFFICIAL FMIM THEME';$('digits').className='digits';$('digits').textContent='2027';$('caption').textContent='ALL-ROUND POSSIBILITIES · LUKE 1:37';alertAtMidnight();showTheme();}
+}
+async function fullscreen(){try{await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch{}try{await screen.orientation?.lock?.('landscape');}catch{}gate();}
+const mq=matchMedia('(orientation:portrait) and (max-width:900px)');
+function gate(){$('portrait').hidden=!mq.matches;}
+mq.addEventListener?.('change',gate);window.addEventListener('orientationchange',gate);gate();
+$('fullscreen').addEventListener('click',fullscreen);$('rotate').addEventListener('click',fullscreen);
+$('flash').addEventListener('click',enableFlash);
+$('notify').addEventListener('click',async()=>{if(!('Notification'in window)){toast('Notifications are unavailable');return;}const p=await Notification.requestPermission();$('statusline').textContent=p==='granted'?'Notifications enabled. Keep this page open for the in-page alert.':'Notifications not enabled.';});
+$('vibrate').addEventListener('click',()=>{manualVibrate=!manualVibrate;$('vibrate').textContent=manualVibrate?'Vibration enabled':'Enable vibration';});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('statusline').textContent='Countdown link copied.';}catch{$('statusline').textContent=location.href;}});
+$('stop').addEventListener('click',finish);$('theme-stop').addEventListener('click',finish);
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){sync();if(readyFlash)await keepAwake();}});
+window.addEventListener('pagehide',stopFlash);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
+keepAwake();sync();setInterval(sync,15000);setInterval(render,50);render();
+})();
+</script>
+</body></html>
