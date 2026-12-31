@@ -454,6 +454,7 @@ const PUSH_API='https://vkjkafuusbzecyzyomox.supabase.co/functions/v1/fmim-push'
 const API_KEY='sb_publishable_LYVlGiqOkOX7CxBgIji8pg_oYQ9NPlp';
 const $=id=>document.getElementById(id);
 let offset=0,target=Date.parse('2027-01-01T00:00:00+01:00'),serverOk=false,syncing=false,systemAlerted=false,overlayShown=false,themeShown=false;
+let backgroundPushEnabled=false;
 let lastCueValue='';
 
 let torchTrack=null,torchStream=null,torchArmed=false,torchOn=false,torchTimer=null,torchBusy=false,torchWakeLock=null;
@@ -585,9 +586,10 @@ async function enableMidnightPush(){
     });
     const saved=await saveResponse.json().catch(()=>({}));
     if(!saveResponse.ok)throw new Error(saved.error||'The phone subscription could not be saved.');
+    backgroundPushEnabled=true;
     button.textContent='Midnight alert enabled';
     button.disabled=true;
-    $('notificationHelp').textContent='This phone is registered with FMIM. You can leave the app; the server will send a midnight notification. Delivery still depends on network and device notification settings.';
+    $('notificationHelp').textContent='This phone is registered with FMIM. You can leave the app; the server will send a midnight push notification. Delivery still depends on network and device notification settings.';
   }catch(error){
     button.disabled=false;button.textContent='Retry midnight alert';
     $('notificationHelp').textContent=String(error&&error.message||'Could not enable the midnight alert.');
@@ -719,10 +721,22 @@ syncOrientationGate();
 $('close').addEventListener('click',()=>{stopTorch('Flashlight stopped. Opening your personal FMIM greeting…');window.location.href='./greeting.html'});
 $('themeClose').addEventListener('click',()=>{stopTorch('Flashlight stopped. Opening your personal FMIM greeting…');window.location.href='./greeting.html'});
 function notifyAtMidnight(){
-if(systemAlerted)return;systemAlerted=true;
-if(window.isSecureContext&&'Notification'in window&&Notification.permission==='granted'){
-try{const n=new Notification('Happy New Year!',{body:'It is 00:00:00 in Nigeria. Welcome to 2027!',tag:'new-year-2027',requireInteraction:true});n.onclick=()=>{window.focus();n.close()}}catch(_){}
-}
+  if(systemAlerted)return;
+  systemAlerted=true;
+  // If background Web Push is enabled, the service worker owns the system alert.
+  // Keep a local Notification fallback only for visitors who opted into permission
+  // but did not complete Push API subscription.
+  if(backgroundPushEnabled)return;
+  if(window.isSecureContext&&'Notification'in window&&Notification.permission==='granted'){
+    try{
+      const n=new Notification('Happy New Year! · FMIM',{
+        body:'It is 00:00:00 in Nigeria. Welcome to 2027!',
+        tag:'new-year-2027',
+        requireInteraction:true
+      });
+      n.onclick=()=>{window.focus();n.close()};
+    }catch(_){}
+  }
 }
 async function sync(){
 if(syncing)return;syncing=true;const started=Date.now();
@@ -765,7 +779,19 @@ if(now>=target+9000 && overlayShown && !themeShown){
   $('themeOverlay').hidden=false;
 }
 }
-notificationState();sync();setInterval(sync,10000);setInterval(render,80);
+notificationState();
+if('serviceWorker' in navigator&&'PushManager' in window){
+  navigator.serviceWorker.ready.then(async registration=>{
+    const existing=await registration.pushManager.getSubscription();
+    if(existing){
+      backgroundPushEnabled=true;
+      $('notify').textContent='Midnight alert enabled';
+      $('notify').disabled=true;
+      $('notificationHelp').textContent='This phone is registered with FMIM. You may leave the app; the server will send a midnight push notification.';
+    }
+  }).catch(()=>{});
+}
+sync();setInterval(sync,10000);setInterval(render,80);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){sync();render()}});
 window.addEventListener('focus',()=>{sync();render()});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){sync();render();if(torchArmed&&navigator.wakeLock&&!torchWakeLock){try{torchWakeLock=await navigator.wakeLock.request('screen')}catch(_){}}}});
