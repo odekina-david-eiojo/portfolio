@@ -146,6 +146,9 @@ async function enableTorch(){
     torchArmed=true;button.disabled=true;button.textContent='Flashlight ready';
     setTorchStatus('Flashlight ready. It will blink at midnight until you stop the countdown. Keep this page open.');
   }catch(error){
+    if(torchStream){torchStream.getTracks().forEach(t=>t.stop());torchStream=null}
+    torchTrack=null;
+    if(wakePromise){const pendingLock=await wakePromise;if(pendingLock){try{await pendingLock.release()}catch(_){}}}
     button.disabled=false;button.textContent='Enable phone flashlight';
     const denied=error&&['NotAllowedError','PermissionDeniedError','SecurityError'].includes(error.name);
     setTorchStatus(denied?'Camera permission was not granted. Allow camera access to enable the flashlight.':'Could not access the phone flashlight. This device/browser may not support it.');
