@@ -74,10 +74,10 @@ function drawFlyer(){
  if(logoReady){ctx.save();ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;ctx.drawImage(logo,430,24,220,217);ctx.restore()}
  ctx.textAlign='center';ctx.fillStyle='#073b24';ctx.font='bold 35px Arial';ctx.fillText('FAMILY MISSIONS INTERNATIONAL MINISTRIES',540,300);
  ctx.fillStyle='#0a3c25';ctx.font='italic bold 65px Georgia';ctx.fillText('Happy New Year',540,390);ctx.fillStyle='#b88423';ctx.font='bold 126px Georgia';ctx.fillText('2027',540,515);
- ctx.strokeStyle='#e0ad42';ctx.lineWidth=6;ctx.beginPath();ctx.arc(540,735,205,0,Math.PI*2);ctx.stroke();ctx.save();ctx.beginPath();ctx.arc(540,735,192,0,Math.PI*2);ctx.clip();
- if(photo)cover(photo,348,543,384,384);else{const pg=ctx.createLinearGradient(348,543,732,927);pg.addColorStop(0,'#0c6339');pg.addColorStop(1,'#d9b45b');ctx.fillStyle=pg;ctx.fillRect(348,543,384,384);ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(540,675,68,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(540,850,122,92,0,Math.PI,Math.PI*2);ctx.fill()}ctx.restore();
- const name=$('personName').value.trim(),heading=name?'HAPPY NEW YEAR, '+name.toUpperCase()+'!':'HAPPY NEW YEAR, FRIEND!';ctx.fillStyle='#073b24';ctx.textAlign='center';let size=56;ctx.font='bold '+size+'px Arial';while(ctx.measureText(heading).width>980&&size>34){size-=2;ctx.font='bold '+size+'px Arial'}ctx.fillText(heading,540,985);
- wrap("Wishing you a year filled with God's peace, grace and abundant blessings.",540,1050,900,46,'30px Georgia','#293a2d');
+ ctx.strokeStyle='#e0ad42';ctx.lineWidth=6;ctx.beginPath();ctx.arc(540,770,185,0,Math.PI*2);ctx.stroke();ctx.save();ctx.beginPath();ctx.arc(540,770,172,0,Math.PI*2);ctx.clip();
+ if(photo)cover(photo,368,598,344,344);else{const pg=ctx.createLinearGradient(368,598,712,942);pg.addColorStop(0,'#0c6339');pg.addColorStop(1,'#d9b45b');ctx.fillStyle=pg;ctx.fillRect(368,598,344,344);ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(540,695,58,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(540,850,104,82,0,Math.PI,Math.PI*2);ctx.fill()}ctx.restore();
+ const name=$('personName').value.trim(),heading=name?'HAPPY NEW YEAR, '+name.toUpperCase()+'!':'HAPPY NEW YEAR, FRIEND!';ctx.fillStyle='#073b24';ctx.textAlign='center';let size=56;ctx.font='bold '+size+'px Arial';while(ctx.measureText(heading).width>980&&size>34){size-=2;ctx.font='bold '+size+'px Arial'}ctx.fillText(heading,540,1000);
+ wrap("Wishing you a year filled with God's peace, grace and abundant blessings.",540,1060,900,44,'29px Georgia','#293a2d');
  ctx.fillStyle='#0a5733';rounded(70,1175,940,86,22,'#0a5733');ctx.fillStyle='#fff7df';ctx.font='bold 31px Arial';ctx.fillText('WITH LOVE, FAMILY MISSIONS INTERNATIONAL MINISTRIES',540,1228);
  ctx.fillStyle='#b88423';ctx.font='italic 23px Georgia';ctx.fillText("Building tomorrow's leaders today",540,1308);ctx.strokeStyle='#d7a63c';ctx.lineWidth=8;ctx.strokeRect(18,18,W-36,H-36);
 }
