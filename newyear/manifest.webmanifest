@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "FMIM New Year Countdown 2027",
+  "short_name": "FMIM Countdown",
+  "description": "Full-screen landscape New Year countdown from Family Missions International Ministries.",
+  "start_url": "./?source=installed-app",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "background_color": "#080a10",
+  "theme_color": "#080a10",
+  "icons": [
+    {
+      "src": "./fmim-logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
